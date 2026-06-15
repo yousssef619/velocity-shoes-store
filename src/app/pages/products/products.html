@@ -1,0 +1,226 @@
+<main class="pt-[100px] max-w-container-max mx-auto px-margin-mobile md:px-lg pb-xl">
+  <!-- Header & Controls -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-sm">
+    <div>
+      <h1 class="font-display-lg text-headline-xl tracking-tight mb-2 uppercase font-black">
+        {{ selectedCategory() ? (selectedCategory() + ' Collection') : 'All Footwear' }}
+      </h1>
+      <p class="text-on-surface-variant font-body-md">Showing {{ filteredProducts().length }} high-performance products</p>
+    </div>
+    
+    <div class="flex items-center gap-sm">
+      <div class="relative group">
+        <select (change)="changeSort($event)" class="appearance-none bg-white border border-outline-variant rounded-lg px-md py-2 pr-xl font-button text-button focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all cursor-pointer">
+          <option>Newest Arrivals</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Top Rated</option>
+        </select>
+        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+      </div>
+      
+      <button class="md:hidden flex items-center gap-xs px-md py-2 border border-outline-variant rounded-lg font-button" (click)="toggleMobileFilters()">
+        <span class="material-symbols-outlined">filter_list</span>
+        Filters
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-lg">
+    <!-- Sidebar Filters (Desktop) -->
+    <aside class="hidden md:block w-full md:w-64 flex-shrink-0 space-y-lg h-fit sticky top-[120px]">
+      <div class="flex justify-between items-center border-b border-surface-variant pb-2 mb-xs">
+        <h3 class="font-button text-button uppercase tracking-widest font-bold">Filters</h3>
+        <button (click)="clearAllFilters()" class="text-xs text-secondary hover:underline font-semibold">Clear All</button>
+      </div>
+
+      <!-- Filter Section: Brand -->
+      <section>
+        <h4 class="font-button text-[12px] uppercase tracking-widest text-on-surface-variant mb-md font-bold">Brand</h4>
+        <div class="space-y-sm">
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('Velocity Core')" (change)="toggleBrand('Velocity Core')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md group-hover:text-secondary transition-colors">Velocity Core</span>
+          </label>
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('AeroStride')" (change)="toggleBrand('AeroStride')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md group-hover:text-secondary transition-colors">AeroStride</span>
+          </label>
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('Peak Form')" (change)="toggleBrand('Peak Form')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md group-hover:text-secondary transition-colors">Peak Form</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Filter Section: Size -->
+      <section>
+        <h4 class="font-button text-[12px] uppercase tracking-widest text-on-surface-variant mb-md font-bold">Size (EU/US)</h4>
+        <div class="grid grid-cols-4 gap-xs max-h-[150px] overflow-y-auto pr-xs custom-scrollbar">
+          @for (size of sizes; track size) {
+            <button (click)="selectSize(size)" [class.border-secondary]="selectedSize() === size" [class.text-secondary]="selectedSize() === size" [class.bg-secondary/5]="selectedSize() === size" class="h-10 border border-outline-variant rounded hover:border-secondary hover:text-secondary transition-all font-button text-xs">
+              {{ size }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- Filter Section: Color -->
+      <section>
+        <h4 class="font-button text-[12px] uppercase tracking-widest text-on-surface-variant mb-md font-bold">Color</h4>
+        <div class="flex flex-wrap gap-sm">
+          @for (color of colors; track color.name) {
+            <button (click)="selectColor(color.name)" [style.background-color]="color.hex" [class.ring-outline]="selectedColor() === color.name" [class.ring-secondary]="selectedColor() === color.name" class="w-8 h-8 rounded-full border border-outline-variant ring-2 ring-offset-2 ring-transparent hover:ring-outline transition-all" [title]="color.name">
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- Filter Section: Price -->
+      <section>
+        <h4 class="font-button text-[12px] uppercase tracking-widest text-on-surface-variant mb-md font-bold">Price Range</h4>
+        <input type="range" min="50" max="500" [value]="maxPrice()" (input)="updateMaxPrice($event)" class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary"/>
+        <div class="flex justify-between mt-sm font-body-md text-on-surface-variant text-xs font-semibold">
+          <span>$50</span>
+          <span class="text-secondary font-bold">${{ maxPrice() }}</span>
+          <span>$500+</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Mobile Filters Dialog -->
+    <div *ngIf="mobileFiltersOpen" class="fixed inset-0 z-[100] bg-white p-xl overflow-y-auto flex flex-col gap-lg">
+      <div class="flex justify-between items-center border-b border-surface-variant pb-2">
+        <h3 class="font-display-lg text-headline-md font-black uppercase">Filters</h3>
+        <button (click)="toggleMobileFilters()" class="p-2 flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Mobile Brand Filters -->
+      <section class="space-y-sm">
+        <h4 class="font-button text-sm uppercase tracking-widest font-bold">Brand</h4>
+        <div class="space-y-sm">
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('Velocity Core')" (change)="toggleBrand('Velocity Core')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md">Velocity Core</span>
+          </label>
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('AeroStride')" (change)="toggleBrand('AeroStride')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md">AeroStride</span>
+          </label>
+          <label class="flex items-center gap-sm cursor-pointer group">
+            <input type="checkbox" [checked]="selectedBrands().includes('Peak Form')" (change)="toggleBrand('Peak Form')" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary"/>
+            <span class="font-body-md">Peak Form</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Mobile Size Filters -->
+      <section class="space-y-sm">
+        <h4 class="font-button text-sm uppercase tracking-widest font-bold">Size (EU/US)</h4>
+        <div class="grid grid-cols-4 gap-xs pr-xs">
+          @for (size of sizes; track size) {
+            <button (click)="selectSize(size)" [class.border-secondary]="selectedSize() === size" [class.text-secondary]="selectedSize() === size" [class.bg-secondary/5]="selectedSize() === size" class="h-10 border border-outline-variant rounded font-button text-xs">
+              {{ size }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- Mobile Color Filters -->
+      <section class="space-y-sm">
+        <h4 class="font-button text-sm uppercase tracking-widest font-bold">Color</h4>
+        <div class="flex flex-wrap gap-sm">
+          @for (color of colors; track color.name) {
+            <button (click)="selectColor(color.name)" [style.background-color]="color.hex" [class.ring-outline]="selectedColor() === color.name" [class.ring-secondary]="selectedColor() === color.name" class="w-8 h-8 rounded-full border border-outline-variant ring-2 ring-offset-2 ring-transparent" [title]="color.name">
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- Mobile Price Filters -->
+      <section class="space-y-sm">
+        <h4 class="font-button text-sm uppercase tracking-widest font-bold">Price Range (Up to: ${{ maxPrice() }})</h4>
+        <input type="range" min="50" max="500" [value]="maxPrice()" (input)="updateMaxPrice($event)" class="w-full h-1 bg-surface-variant rounded-lg appearance-none accent-secondary"/>
+      </section>
+
+      <div class="flex gap-sm pt-md border-t border-outline-variant mt-auto">
+        <button (click)="clearAllFilters()" class="flex-1 py-3 border border-outline-variant font-button rounded-xl uppercase">Reset</button>
+        <button (click)="toggleMobileFilters()" class="flex-1 py-3 bg-primary text-on-primary font-button rounded-xl uppercase shadow-lg">Apply Filters</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="flex-grow">
+      @if (filteredProducts().length === 0) {
+        <div class="text-center py-xl bg-white rounded-xl shadow-sm border border-outline-variant/30 flex flex-col items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-4xl text-outline-variant">info</span>
+          <p class="font-body-lg font-bold text-on-surface-variant">No products match your active filters.</p>
+          <button (click)="clearAllFilters()" class="text-secondary font-button font-bold hover:underline">Reset all filters</button>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+          @for (product of filteredProducts(); track product.id) {
+            <!-- Product Card -->
+            <div [routerLink]="['/product', product.id]" class="group relative flex flex-col bg-white rounded-xl overflow-hidden transition-all duration-300 product-card-shadow cursor-pointer">
+              <div class="aspect-[4/5] relative overflow-hidden bg-surface-container">
+                <img [src]="product.image" [alt]="product.name" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+                
+                <button (click)="addToCart(product, $event)" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white shadow-sm">
+                  <span class="material-symbols-outlined text-on-surface">favorite</span>
+                </button>
+                
+                @if (product.isNew) {
+                  <div class="absolute bottom-4 left-4">
+                    <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-label-caps text-label-caps font-bold">New Drop</span>
+                  </div>
+                } @else if (product.isPopular) {
+                  <div class="absolute bottom-4 left-4">
+                    <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-label-caps text-label-caps font-bold">Popular</span>
+                  </div>
+                }
+                
+                <!-- Add to Cart Overlay -->
+                <button (click)="addToCart(product, $event)" class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-button uppercase tracking-widest translate-y-full group-hover:translate-y-0 transition-transform duration-300 font-semibold flex items-center justify-center gap-xs">
+                  <span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Cart
+                </button>
+              </div>
+              
+              <div class="p-md space-y-2">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant uppercase font-semibold">{{ product.category }} / PERFORMANCE</p>
+                    <h4 class="font-headline-md text-headline-md tracking-tight font-bold">{{ product.name }}</h4>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="font-button text-[12px] font-bold">{{ product.rating }}</span>
+                  </div>
+                </div>
+                <p class="font-headline-md text-headline-md text-secondary font-bold">${{ product.price | number:'1.2-2' }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Pagination (Static styling) -->
+        <div class="mt-xl flex justify-center items-center gap-sm">
+          <button class="w-12 h-12 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors opacity-50 cursor-not-allowed">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <div class="flex gap-xs">
+            <button class="w-12 h-12 rounded-lg bg-primary text-on-primary font-button font-bold">1</button>
+            <button class="w-12 h-12 rounded-lg border border-outline-variant font-button hover:bg-surface-container transition-colors">2</button>
+            <button class="w-12 h-12 rounded-lg border border-outline-variant font-button hover:bg-surface-container transition-colors">3</button>
+            <span class="w-12 h-12 flex items-center justify-center font-button text-outline">...</span>
+            <button class="w-12 h-12 rounded-lg border border-outline-variant font-button hover:bg-surface-container transition-colors">12</button>
+          </div>
+          <button class="w-12 h-12 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</main>

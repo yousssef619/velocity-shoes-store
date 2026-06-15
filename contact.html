@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | VELOCITY</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#c6c6c6",
+                    "background": "#fcf8fb",
+                    "tertiary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "outline": "#7e7576",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary": "#0038dd",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e4",
+                    "secondary-container": "#2a53ff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e4",
+                    "surface-dim": "#dcd9dc",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#4c4546",
+                    "surface-container-high": "#eae7ea",
+                    "surface-tint": "#5e5e5e",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "on-secondary-container": "#e5e6ff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "tertiary-container": "#1a1c1d",
+                    "primary-fixed": "#e2e2e2",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface": "#fcf8fb",
+                    "inverse-surface": "#303032",
+                    "surface-bright": "#fcf8fb",
+                    "on-tertiary-container": "#838486",
+                    "on-secondary-fixed": "#001159",
+                    "on-secondary-fixed-variant": "#0031c5",
+                    "outline-variant": "#cfc4c5",
+                    "secondary-fixed": "#dee1ff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "on-primary-container": "#848484",
+                    "on-error": "#ffffff",
+                    "primary-container": "#1b1b1b",
+                    "surface-container-low": "#f6f3f5",
+                    "on-background": "#1b1b1d",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bac3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "container-max": "1440px",
+                    "xl": "80px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "label-caps": ["Inter"],
+                    "button": ["Manrope"],
+                    "headline-xl-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      .accordion-item.active .accordion-content {
+        max-height: 500px;
+      }
+      .accordion-item.active .accordion-icon {
+        transform: rotate(180deg);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-lg py-sm max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md font-black tracking-tighter text-primary dark:text-on-primary">
+                VELOCITY
+            </div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Running</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Casual</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Sneakers</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Sports</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Limited Edition</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary dark:text-on-primary">search</span>
+</button>
+<button class="hover:opacity-80 transition-opacity duration-300 relative">
+<span class="material-symbols-outlined text-primary dark:text-on-primary">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+<button class="hover:opacity-80 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary dark:text-on-primary">person</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-[614px] flex items-center justify-center overflow-hidden pt-xl">
+<img alt="Velocity Hero" class="absolute inset-0 w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of a sleek, futuristic footwear flagship store with polished concrete floors and minimalist white displays. The lighting is bright and high-key, creating a high-performance, luxury atmosphere. Large windows reveal a blurry urban cityscape outside. The overall mood is sophisticated, modern, and high-energy, perfectly aligning with the Velocity brand's minimalist and premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPmpjaW9hySTkTTBAd4sO8XWQzxDVbK5_JgrUZyB5lhlEm5z74ho-RF48Iw9yUYpeBIxqn-IuUsFxi7rah6w1vbJB1-qIlU4jeI7HsepSoa_otq6dy7EpX7db3IehhkI5Z44SuZXD-5zvht185bABcuLRk3Jtjrec_2mS0LiQyHuBiTHNFJ6t2W_g6ebkss4pVPhUmh-hBY7lJfefTmkUFmAIIMlp8R3T8VwBGWYuJwNESyaxm-SlzhyFzDU-jBS6wcUDGv1DBLXg"/>
+<div class="absolute inset-0 bg-black/40"></div>
+<div class="relative z-10 text-center px-margin-mobile">
+<span class="font-label-caps text-label-caps text-secondary-fixed mb-base block uppercase tracking-[0.2em]">Contact Us</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-md">GET IN MOTION</h1>
+<p class="font-body-lg text-body-lg text-white/80 max-w-2xl mx-auto">Our specialized team is ready to assist you with performance gear inquiries, order status, and retail experiences.</p>
+</div>
+</header>
+<!-- Contact Cluster: Form & Info -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl">
+<div class="grid lg:grid-cols-12 gap-xl">
+<!-- Form Side -->
+<div class="lg:col-span-7">
+<h2 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-lg">Send a Message</h2>
+<form class="space-y-md">
+<div class="grid md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-outline uppercase">First Name</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="John" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-outline uppercase">Last Name</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-outline uppercase">Email Address</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-outline uppercase">Subject</label>
+<select class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none appearance-none">
+<option>Order Status</option>
+<option>Returns &amp; Exchanges</option>
+<option>Product Inquiries</option>
+<option>Technical Support</option>
+<option>Partnerships</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-outline uppercase">Message</label>
+<textarea class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none resize-none" placeholder="How can we help you?" rows="6"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary font-button text-button px-xl py-md rounded-full hover:scale-[1.02] transition-transform flex items-center justify-center gap-base shadow-lg shadow-black/10">
+                        DISPATCH MESSAGE
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Info Side -->
+<div class="lg:col-span-5 space-y-md">
+<div class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform">
+<span class="material-symbols-outlined text-secondary text-headline-xl mb-sm" style="font-variation-settings: 'FILL' 1;">mail</span>
+<h3 class="font-headline-md text-headline-md mb-xs">Email Us</h3>
+<p class="text-on-surface-variant mb-md">Our performance specialists respond within 24 hours.</p>
+<a class="font-button text-secondary hover:underline underline-offset-4 tracking-wider" href="mailto:support@velocity.com">SUPPORT@VELOCITY.COM</a>
+</div>
+<div class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform">
+<span class="material-symbols-outlined text-secondary text-headline-xl mb-sm" style="font-variation-settings: 'FILL' 1;">phone_in_talk</span>
+<h3 class="font-headline-md text-headline-md mb-xs">Phone Support</h3>
+<p class="text-on-surface-variant mb-md">Mon-Fri: 8AM - 8PM EST<br/>Sat-Sun: 10AM - 4PM EST</p>
+<a class="font-button text-secondary hover:underline underline-offset-4 tracking-wider" href="tel:1800VELOCITY">+1 800-VELOCITY</a>
+</div>
+<div class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform">
+<span class="material-symbols-outlined text-secondary text-headline-xl mb-sm" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<h3 class="font-headline-md text-headline-md mb-xs">Flagship Store</h3>
+<p class="text-on-surface-variant mb-md">742 Performance Way, SoHo<br/>New York, NY 10012</p>
+<button class="font-button text-secondary hover:underline underline-offset-4 tracking-wider text-left uppercase">View Opening Hours</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Section -->
+<section class="w-full h-[500px] relative">
+<div class="absolute inset-0 bg-surface-variant flex items-center justify-center grayscale">
+<!-- Simulated custom map background -->
+<img alt="Map" class="w-full h-full object-cover opacity-30" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAITgPU9G3HJMqX1GDIjqMUtq5zw9LMnFVL2OureoBLPiFtySYsCQM4_LRM77fi9kPLEOcIzNWO6LKVtULiG69Qu4KLKNs3_iyy9qCTSw2sT21FP5yMgIupNScHfPDCJZCTYhybpEBJo8t3Mxb_FjDWy5uD7KXEtR_-UYe0n4NmMvIzxqnYliuzeMcvaEfgE8vVPy15u-UcStQ6Edmb4FSdLGtvdPK4eb97cyRcl87Fx8WgmqFxUr05uYbdCAWy0Pbni8ajKg4RT5c"/>
+<div class="absolute inset-0 bg-secondary/10 pointer-events-none"></div>
+<!-- Custom Map Marker -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-2xl animate-bounce">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="bg-white px-md py-xs rounded-full shadow-lg mt-sm font-button text-[12px] tracking-widest border border-outline-variant">
+                    VELOCITY NY
+                </div>
+</div>
+</div>
+<!-- Map Overlay Controls -->
+<div class="absolute bottom-md right-md flex flex-col gap-xs">
+<button class="bg-white w-10 h-10 rounded-lg shadow-lg flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-white w-10 h-10 rounded-lg shadow-lg flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-4xl mx-auto px-margin-mobile py-xl">
+<div class="text-center mb-xl">
+<h2 class="font-headline-xl text-headline-xl mb-sm">Common Queries</h2>
+<p class="text-on-surface-variant">Quick answers to frequently asked performance questions.</p>
+</div>
+<div class="space-y-sm">
+<!-- Accordion Items -->
+<div class="accordion-item group border-b border-outline-variant">
+<button class="w-full py-md flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-md text-[18px] group-hover:text-secondary transition-colors">How do I track my performance order?</span>
+<span class="material-symbols-outlined accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="pb-md text-on-surface-variant leading-relaxed">
+                        Once your order is dispatched, you will receive a confirmation email with a unique tracking number. You can use our real-time tracking tool on the 'Track Order' page to monitor your shipment's journey to your doorstep.
+                    </p>
+</div>
+</div>
+<div class="accordion-item group border-b border-outline-variant">
+<button class="w-full py-md flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-md text-[18px] group-hover:text-secondary transition-colors">What is your professional return policy?</span>
+<span class="material-symbols-outlined accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="pb-md text-on-surface-variant leading-relaxed">
+                        We offer a 30-day "Test Run" policy. If you aren't completely satisfied with the performance or fit of your gear, you can return it in any condition—even after a run—for a full refund or exchange.
+                    </p>
+</div>
+</div>
+<div class="accordion-item group border-b border-outline-variant">
+<button class="w-full py-md flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-md text-[18px] group-hover:text-secondary transition-colors">Do you offer sizing for wider feet?</span>
+<span class="material-symbols-outlined accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="pb-md text-on-surface-variant leading-relaxed">
+                        Absolutely. Many of our technical silhouettes, including the 'Sonic 4' and 'Apex Trainer', are available in Wide (2E) and Extra Wide (4E) widths to ensure optimal comfort for all athletes.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Connect -->
+<section class="bg-surface-container py-xl text-center">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<h2 class="font-label-caps text-label-caps text-outline uppercase tracking-[0.3em] mb-lg">Follow the Velocity Community</h2>
+<div class="flex flex-wrap justify-center gap-xl opacity-60 hover:opacity-100 transition-opacity">
+<a class="flex flex-col items-center gap-xs group" href="#">
+<span class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors">public</span>
+<span class="font-button text-[12px]">INSTAGRAM</span>
+</a>
+<a class="flex flex-col items-center gap-xs group" href="#">
+<span class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors">smart_display</span>
+<span class="font-button text-[12px]">YOUTUBE</span>
+</a>
+<a class="flex flex-col items-center gap-xs group" href="#">
+<span class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors">brand_awareness</span>
+<span class="font-button text-[12px]">TIKTOK</span>
+</a>
+<a class="flex flex-col items-center gap-xs group" href="#">
+<span class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors">podcasts</span>
+<span class="font-button text-[12px]">PODCAST</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container w-full pt-xl pb-lg">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="col-span-2">
+<div class="font-display-lg text-headline-md text-on-tertiary mb-md">VELOCITY</div>
+<p class="text-on-tertiary/70 font-body-md mb-lg">Engineering the future of high-performance footwear for athletes who refuse to settle. Join the motion.</p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-caps text-label-caps text-white/50 uppercase">Company</h4>
+<div class="flex flex-col gap-xs">
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Sustainability</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Store Locator</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Privacy</a>
+</div>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-caps text-label-caps text-white/50 uppercase">Support</h4>
+<div class="flex flex-col gap-xs">
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Track Order</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Size Guide</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary font-body-md transition-colors" href="#">Returns</a>
+</div>
+</div>
+<div class="col-span-2 space-y-sm">
+<h4 class="font-label-caps text-label-caps text-white/50 uppercase">Newsletter</h4>
+<div class="flex gap-xs">
+<input class="flex-grow bg-white/10 border-none rounded-lg px-md text-white placeholder:text-white/30 focus:ring-1 focus:ring-secondary-fixed transition-all" placeholder="Email for updates" type="email"/>
+<button class="bg-secondary text-white p-md rounded-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-xl pt-lg border-t border-white/10">
+<p class="text-[12px] opacity-40 uppercase tracking-widest text-center md:text-left">© 2024 VELOCITY FOOTWEAR. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't already active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Add subtle parallax to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImg = document.querySelector('header img');
+            if(heroImg) {
+                heroImg.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+    </script>
+</body></html>

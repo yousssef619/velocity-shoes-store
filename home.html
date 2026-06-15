@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VELOCITY | Move at the Speed of Light</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, #ffffff 0%, #f0edef 100%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(-2deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#c6c6c6",
+                    "background": "#fcf8fb",
+                    "tertiary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "outline": "#7e7576",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary": "#0038dd",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e4",
+                    "secondary-container": "#2a53ff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e4",
+                    "surface-dim": "#dcd9dc",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#4c4546",
+                    "surface-container-high": "#eae7ea",
+                    "surface-tint": "#5e5e5e",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "on-secondary-container": "#e5e6ff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "tertiary-container": "#1a1c1d",
+                    "primary-fixed": "#e2e2e2",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface": "#fcf8fb",
+                    "inverse-surface": "#303032",
+                    "surface-bright": "#fcf8fb",
+                    "on-tertiary-container": "#838486",
+                    "on-secondary-fixed": "#001159",
+                    "on-secondary-fixed-variant": "#0031c5",
+                    "outline-variant": "#cfc4c5",
+                    "secondary-fixed": "#dee1ff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "on-primary-container": "#848484",
+                    "on-error": "#ffffff",
+                    "primary-container": "#1b1b1b",
+                    "surface-container-low": "#f6f3f5",
+                    "on-background": "#1b1b1d",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bac3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "container-max": "1440px",
+                    "xl": "80px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "label-caps": ["Inter"],
+                    "button": ["Manrope"],
+                    "headline-xl-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-lg py-sm max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md font-black tracking-tighter text-primary dark:text-on-primary">VELOCITY</div>
+<ul class="hidden md:flex gap-lg font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant">
+<li class="text-secondary dark:text-secondary-fixed font-bold border-b-2 border-secondary pb-1">Running</li>
+<li class="hover:text-secondary transition-colors cursor-pointer">Casual</li>
+<li class="hover:text-secondary transition-colors cursor-pointer">Sneakers</li>
+<li class="hover:text-secondary transition-colors cursor-pointer">Sports</li>
+<li class="hover:text-secondary transition-colors cursor-pointer">Limited Edition</li>
+</ul>
+<div class="flex items-center gap-md text-primary dark:text-on-primary">
+<button class="hover:opacity-80 transition-opacity duration-300 transform hover:scale-105">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hover:opacity-80 transition-opacity duration-300 transform hover:scale-105">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<button class="hover:opacity-80 transition-opacity duration-300 transform hover:scale-105">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient pt-xl">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-secondary-container rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-fixed rounded-full blur-[120px]"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg grid md:grid-cols-2 items-center gap-xl relative z-10">
+<div class="text-center md:text-left order-2 md:order-1">
+<span class="inline-block px-sm py-xs bg-secondary/10 text-secondary font-label-caps text-label-caps rounded-full mb-md">REVOLUTIONARY TECH</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-md text-primary">MOVE AT THE SPEED OF LIGHT</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-lg">Experience the next generation of performance footwear. Engineered with kinetic-energy return soles and ultra-lightweight breathable mesh.</p>
+<div class="flex flex-col sm:flex-row gap-sm justify-center md:justify-start">
+<button class="px-xl py-md bg-primary text-on-primary font-button text-button rounded-xl hover:bg-on-surface-variant transition-all transform hover:scale-105 shadow-xl">Shop Now</button>
+<button class="px-xl py-md border-2 border-primary text-primary font-button text-button rounded-xl hover:bg-primary/5 transition-all">Explore Tech</button>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center">
+<div class="relative w-full max-w-xl">
+<img alt="Velocity High Performance Sneaker" class="w-full drop-shadow-2xl animate-float" data-alt="A side view of a premium red high-performance running sneaker floating in a clean, minimalist white studio space. The shoe features intricate mesh textures, a futuristic carbon fiber sole detail, and dynamic neon accents. The lighting is soft and professional, emphasizing the sleek contours and technical materials. The overall aesthetic is high-fashion and athletic excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9UjiLcrAXkD9zLq8WnTJ8ODIVr9WMnuyXEvbhdgpuogUhZkwOMYKu5I_QSY6Mr9FhEPhVOtE0CCLUr8RRcgS-IwnPC7tlIH087YMugRxB2Fhs2_UmW7avuIub9xyM54kLoEXEwYtjb-oC_-h8gaVIwmxCamvB0eWKAWTFefClsKT4wYBpDmy6NbbUWPVcu1zLC07OIZwhgkUGhjDB8ZiF--okYqVbCY3PGG-Ql-9UDGVyGUurTxi1UbGzihuXuN3WeVTxycg2h8k"/>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-48 h-8 bg-black/10 blur-xl rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Logos Section -->
+<section class="py-lg bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile flex justify-center gap-xl opacity-40 grayscale flex-wrap md:flex-nowrap">
+<span class="text-headline-md font-bold italic tracking-tighter">NIKE+</span>
+<span class="text-headline-md font-bold italic tracking-tighter">RUNNER</span>
+<span class="text-headline-md font-bold italic tracking-tighter">KINETIC</span>
+<span class="text-headline-md font-bold italic tracking-tighter">AERO</span>
+<span class="text-headline-md font-bold italic tracking-tighter">ELITE</span>
+</div>
+</section>
+<!-- Visual Categories -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-xl text-center">SHOP BY CATEGORY</h2>
+<div class="grid md:grid-cols-3 gap-gutter">
+<!-- Category 1 -->
+<div class="group relative h-[600px] overflow-hidden rounded-xl cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional runner in motion on an urban asphalt track during the golden hour. The focus is on the dynamic leg movement and a pair of sleek black and white running shoes striking the ground. The lighting creates high-contrast highlights on the athlete's muscle definition and the technical fabric of the footwear. A sense of speed and determination is captured." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcxIG1l0IRGJrIP0mEyYmHHRoLV3zvmUKJITjVZNp94hPIFOdZJeK4FCqukYIondIwHXZkPvBghbcfKLdBkm4loz_EEnEp-_4s-hN0A2TPTbVsy8-1a_4C3qePYnohZf22fZcjWVPKQewcsYQ0XLsIDwD3UEIuszUi2t37U-e6qeOym8dFcr5M7SS8VpmEIUiXILJAn0LAwl38bvNnhQVWF6yr_V8r89trJulI--gvp8sjgJ2uvtS_e1XhjOZuGTStEnVKugM8R_Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-lg left-lg text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Running</h3>
+<p class="font-body-md text-body-md opacity-80 mb-md">Built for the long haul.</p>
+<span class="material-symbols-outlined text-4xl">arrow_forward</span>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="group relative h-[600px] overflow-hidden rounded-xl cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern lifestyle shot featuring a person standing in a minimalist concrete architectural setting wearing stylish casual leather sneakers. The color palette is composed of soft beige, cream, and clean whites. The lighting is bright and diffuse, creating a high-end fashion editorial feel. The sneakers are the centerpiece, representing urban luxury and everyday comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqA9-jBn9F252-rjxvgI1qjxIluR8X6H77tLK0zuVWD5MUMvwfKnAlZdoGATsMSmLkNkPhov2irC7GOSDsACoihvPO_KJdaepfgfDUbv9OUqNKX0orTQEqiPMK5ZXUHtpcXsixceb7kScC-7X7AgVkPOoBA7ul-AKZ_m0qsv6gl6njh1ht-ZSjIlUPqTMPzf8vMCHIhuOe51kW3NrbugEnnCnSPP7Hp9f1K3SN_WZuwPo4opSJfsgOfB2UlsnSi0bpypqvGkfdqv4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-lg left-lg text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Casual</h3>
+<p class="font-body-md text-body-md opacity-80 mb-md">Effortless style daily.</p>
+<span class="material-symbols-outlined text-4xl">arrow_forward</span>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="group relative h-[600px] overflow-hidden rounded-xl cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A collection of limited edition street-style sneakers displayed on floating glass shelves in a dark, high-tech showroom. Vibrant neon blue and purple backlighting illuminates the intricate textures of the shoes. The mood is exclusive, mysterious, and highly technical, targeting the sneakerhead subculture with premium materials and bold colorways visible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSIWHTa4i-stna6YCOjrM6amz7H7mk-tUqJfItdgaQYn9ODUXh__7xfunvdcSWUX9PV_5C8Fwi8dxTTT-ZbD4sF8wBgUHBfDV9LV9t_x0lMzWGsd_XxOscTn0IjfkOqsHXJCH3rMr_dyOJ8-kQHIG1Km4NIVQKnuXc3HI52vy8P4grvSXvK8g7t_8n4PwdftfUqhPDkyvPSrpQcG0vTppRTRvv643mK8GO-pAhmyoYpNIFH21V4VSSN1Rx51Dg3hT36vbr-6twNeA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-lg left-lg text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Sneakers</h3>
+<p class="font-body-md text-body-md opacity-80 mb-md">Limited collectors pieces.</p>
+<span class="material-symbols-outlined text-4xl">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products Carousel (Static Mockup) -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<span class="text-secondary font-label-caps text-label-caps tracking-widest uppercase">Curated Collection</span>
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary">BEST SELLERS</h2>
+</div>
+<div class="flex gap-sm">
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group">
+<div class="relative aspect-square rounded-xl bg-white mb-md overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.02]">
+<span class="absolute top-sm left-sm bg-primary text-on-primary px-sm py-1 font-label-caps text-[10px] rounded-full z-10">NEW ARRIVAL</span>
+<img class="w-full h-full object-cover" data-alt="A high-angle product shot of a futuristic white and neon yellow basketball sneaker on a pristine white background. The shoe features translucent materials and a complex lacing system. The lighting is sharp and clinical, highlighting the advanced design elements and the premium build quality of the footwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXuoHqxCy7efzXlaBtb2HlgxOixRJHCXBH3F47OqGzQgsGmUVPfYqjD16i8-JA5OmwTYMGVtqfIKixp-kUX7ENX_teHV6MnJRsdasrYs0AulrVmFDyZGrCIhVNfZ8tyxxTEfHQ05erHRoXlXeu2qWg2LuCC_hvM2tgMTu5h4O0GqB_dAaGdlVpihtwbo7A3UfGJhcvny28KXob62fkVDdMS1XZi3udZ5fM9wkr2lr2B38wm6cMnEMZRfMNICP62MujrHRV1ytZKfI"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-sm">
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg text-primary">AeroMax Elite V2</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">RUNNING / PERFORMANCE</p>
+<span class="text-secondary font-headline-md">$189.00</span>
+</div>
+<!-- Product Card 2 -->
+<div class="group">
+<div class="relative aspect-square rounded-xl bg-white mb-md overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A profile view of a vibrant green sports sneaker with black accents, positioned against a minimalist light grey wall. The texture of the synthetic knit upper is clearly visible. The overall mood is energetic and athletic, with high-key lighting that emphasizes the bold color and sleek, streamlined silhouette of the performance shoe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAGq8clDZHjGJzbprUCvmBVU2mhoOh6Tra_zJ9Sy80xvDdfpXUg9xqKc7nSqU8eCPw51lLDl52HjEzXt3Lq7HowwWES1JNBF7d0oyTSq-Cgt5hQgqEfw_Np51QHQbj_ScElO2tB7xUS32CN5dWCtkPIYVQx3nfIiWKW7oy0jElSjtlsgc8rnsqtB32NjUN23Zip0P__-Hzc-6LorcFzQR1jHBu4KCJtBg3lw-cyAxxyfVydNXl6C0nsvno-Fb5mytAgxazfqUPkCE"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-sm">
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg text-primary">Kinetic Pulse</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">SNEAKERS / STREET</p>
+<span class="text-secondary font-headline-md">$145.00</span>
+</div>
+<!-- Product Card 3 -->
+<div class="group">
+<div class="relative aspect-square rounded-xl bg-white mb-md overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A classic high-top sneaker in off-white leather with gold metal hardware details. The shoe is set in a luxurious, warm-toned studio with soft shadows. The lighting is elegant and sophisticated, highlighting the premium leather grain and craftsmanship. This visual represents the brand's 'Casual Luxury' segment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3UXEmAn4XDYcLjnxOyMft11R6GYSjg-0Zxw7vioADT_XsuaMWriftsw_04p5ryxC8fHff6I75hfxXJvQXsEHoupIx63amwx7zlv9wWfHqCX-zjfondiI97-dkpWjVMtNsRP-RjJObs2GiuVD0kCiHzoKp04f2DSqFsawscnuxPcVdYKeLmoskN5p7BBaV3Y0ZrawUzbE9iqJDluq2FHdGGpsZH0_ga5s0sGUGLBEhfugC4ErgwWi5Ola47iGviBA7HajbxxuSIHc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-sm">
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg text-primary">Classic Heritage</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">CASUAL / LUXURY</p>
+<span class="text-secondary font-headline-md">$210.00</span>
+</div>
+<!-- Product Card 4 -->
+<div class="group">
+<div class="relative aspect-square rounded-xl bg-white mb-md overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.02]">
+<span class="absolute top-sm left-sm bg-secondary text-on-secondary px-sm py-1 font-label-caps text-[10px] rounded-full z-10">BEST SELLER</span>
+<img class="w-full h-full object-cover" data-alt="A minimalist overhead shot of a sleek navy blue and grey technical running shoe. The shoe rests on a textured stone surface, with subtle shadows suggesting natural daylight. The design is focused on clean lines and functional aesthetics, emphasizing the brand's commitment to modern, understated performance gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcMkytJudGXAWZGHX3Tuj3mQaZ1-tAgbQamwHPxWBW8IaT7phOuttQKDWnxbHLBOdkBFyEMO-l3-lSTEzFp5Neo-HWHDSjgF6G_LkexfzlrLFkkG-Vwk5EI1fcrx3nU7A28DahHpgfh6aooRtfK9v_IdW1M9wgQKcG6qjhQ3x0n7FoIDd9woen0S_jG4_-T5Bp2IgKFumxhmRrM1wx5TICqv3417w7dXmPcY7jjeomAOX6AIBNzOZXkC3cVTUWzdPJWoOoDO9Vfw"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-sm">
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+<button class="p-sm bg-white rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg text-primary">Urban Glide</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">TRAINING / GYM</p>
+<span class="text-secondary font-headline-md">$120.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Banner with Glassmorphism -->
+<section class="relative py-xl overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A wide panoramic shot of an ultra-modern, high-tech athletic facility with a blue synthetic track stretching into the distance. The sun is setting, casting a golden glow over the scene. The architecture is futuristic with glass and steel elements. This setting serves as the backdrop for a massive promotional banner, evoking a sense of peak performance and the future of sport." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcmvSJ3L4kssxZpWDUzymLKJ2IsuXEVFkg6ViOKyaRbrZRPkbvjDaCEjU9VeE0X3YgvvnaSQ904Vv7tOWutsr9vf3n6BFx9jH0wwomrTBhYOhtzF7rjwyz5xHzOpZKOonmdvel5HteJz4PcAlJWxTRncB_3CoHMMe98qArgmVmjQ3RwxfohROyseYPb21ZBEcQs01NgQsoItRBGYMx2D4KX6IOFwO3pIvX_LgMo4KtDeoXe899odAOZy2O70UrPBg_zetZ0lAMaK8"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<div class="glass-card max-w-2xl p-lg rounded-xl">
+<h2 class="font-display-lg text-headline-xl-mobile md:text-headline-xl text-primary mb-md">VELOCITY MEMBERS GET 20% OFF</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Join the inner circle. Exclusive access to limited releases, early sales, and athlete-curated collections.</p>
+<div class="flex gap-sm">
+<button class="px-lg py-md bg-secondary text-on-secondary font-button text-button rounded-lg transform hover:scale-105 transition-transform">Join Now</button>
+<button class="px-lg py-md border border-primary text-primary font-button text-button rounded-lg">Learn More</button>
+</div>
+</div>
+</div>
+</section>
+<!-- New Arrivals Grid (Asymmetric Bento-like) -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-xl">LATEST DROPS</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto md:h-[800px]">
+<!-- Large Focus -->
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-key action shot of a person performing a high jump wearing futuristic, vibrant orange athletic sneakers. The image is crisp, with water droplets suspended in mid-air around the athlete, emphasizing movement and speed. The lighting is brilliant and energetic, perfectly capturing the high-intensity spirit of the VELOCITY brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSmRBwbLJrpTAaxG2if4AnZGNva5XeufATR4P6-Ii5sXz5Isc7s0fMfFnBP1zWIERA6YH1XYCAy1nBoFE0-eghJdqcJHQ-dxNMtO7nJcu0C-h6C8-Er5Tt_eDjqrwMUefznUuSWXEZ0nVPbkjcA8kcss79cdTj10xRI3wpOnTc0ok3LSHtkJObjkQ9Ta0z9ou5OryM96Y8DIbSJW8SGz5qSFPowb0jI0IuILDk_MZnN1BuyHtukdowd7FQlt66oZqg05yQ8btbQhg"/>
+<div class="absolute bottom-lg left-lg p-lg glass-card rounded-xl max-w-xs">
+<h3 class="font-headline-md text-headline-md mb-xs">Ignite Series</h3>
+<p class="font-body-md text-body-md mb-md">Propelling you forward with every stride.</p>
+<button class="text-secondary font-button flex items-center gap-xs">View Collection <span class="material-symbols-outlined">east</span></button>
+</div>
+</div>
+<!-- Smaller pieces -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl h-[300px] md:h-auto">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A stylish flat lay of minimalist urban streetwear accessories including a high-tech watch, a sleek water bottle, and a pair of VELOCITY sneakers in a monochrome palette. The aesthetic is clean, organized, and deeply rooted in modern design principles. The lighting is soft and neutral, appealing to the fashion-forward urban dweller." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACdYbTagTeAsA-_i0FqSxQI9hRZ5XsJvL9Z7dZ78i2L9Nn80usZMudVkuMo1c0cgiB9UvTeerc9utjlbi0tqmK5d9IWpDMx3cWJw_rTS0CPB2iuCBDzPeu-6_w0Mj_IVMeM11N8Er3UMJ0Js6RywuZ0jJb8114YnabvOWXqyEhyqUONhU64_VNI2SB0cK9x6jGvOxFn3zxYDbkAx4i4l9MXx6oIf__S4ZTmMgeBbN3fPCFUyptoyAf83PuUgHJUk3yTA9Unp55lwo"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent flex items-center p-lg">
+<div class="text-on-primary">
+<span class="font-label-caps text-label-caps tracking-widest block mb-xs">ACCESSORIES</span>
+<h4 class="font-headline-md text-headline-md">TECH PACK</h4>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl h-[300px] md:h-auto">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro detail shot of a high-tech sneaker sole featuring a honeycomb-like 3D printed structure in bright electric blue. The complexity of the manufacturing is the star here, shot with shallow depth of field to emphasize the futuristic texture. The lighting is cool-toned and professional, highlighting the innovation at the core of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKrKY9gyjh6mJux-smyWHf18GjI2OFXU5wS2ymBnPuPTlQc4fjMLUhVdhXZumoZ89MC74xWTbx39gjwkurjKn3Zmj1SmRswlKmt3tHe34ynLICVHgSAKEKtZjmI080o34CevUxaJmxJGf8wlPkNMmLxZeZERs8bfRDefWIkEiWq_ND3JikE8yKLPNER7JSqyjPShdaZ1KRbR5saP22oN2fDE_jDamcuQxnd4Sg6v0ppbRZQvx9OkGhFKs_hazcWXGX5jeciPRH5wY"/>
+<div class="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center">
+<span class="text-on-primary font-button">VIEW TECH</span>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl h-[300px] md:h-auto">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up of a vibrant, multi-colored casual sneaker with bold purple, yellow, and red panels. The shoe is shot in a playful, high-energy environment with colorful geometric shapes in the background. The lighting is bright and cheerful, showcasing the brand's more expressive and creative side for lifestyle footwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3XK46jrRtk8afeMycbR3uQLSnSAU-yxRNmkeCnRvZNAZV4qtxtgqo6ItLAH67XuK7hkPqYXdWs78c5XgJcKGFMl9KfYRua4sbn6vV13vA2T0t2dZikwusXAcQytZq7mlP_BXXzqPqkcb5Du8f6jF8Ju9IMymWZYRKCBkocJMQfTNcUnXNcdT_oBQKKblW05eX0FVMUAuJa59oqOJ0g-arWFRK_XS975LAZTHYeKCG8MoUEB3UIqw3Vpb_BkcWMdgPDK4t-czD1X0"/>
+<div class="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center">
+<span class="text-on-primary font-button">VIEW COLORS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-xl bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg text-center">
+<div class="max-w-2xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-md">NEVER MISS A DROP</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Subscribe to receive notifications about limited edition drops, exclusive collaborations, and performance tips.</p>
+<form class="flex flex-col sm:flex-row gap-base max-w-md mx-auto">
+<input class="flex-grow px-md py-md rounded-xl border-outline-variant focus:border-secondary focus:ring-secondary" placeholder="Your email address" type="email"/>
+<button class="px-lg py-md bg-primary text-on-primary rounded-xl font-button hover:bg-on-surface-variant transition-all">Sign Up</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-tertiary-container w-full pt-xl pb-lg">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto text-on-tertiary dark:text-on-tertiary-container">
+<div class="col-span-2 mb-lg md:mb-0">
+<div class="font-display-lg text-headline-md text-on-tertiary mb-md">VELOCITY</div>
+<p class="text-on-tertiary/70 max-w-xs">Pushing the boundaries of human performance through engineering and aesthetic innovation since 2024.</p>
+</div>
+<div>
+<h5 class="font-button text-on-tertiary mb-md">Shop</h5>
+<ul class="flex flex-col gap-base text-body-md opacity-70">
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Running</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Casual</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Sneakers</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Limited Edition</li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-on-tertiary mb-md">Support</h5>
+<ul class="flex flex-col gap-base text-body-md opacity-70">
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Track Order</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Size Guide</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Returns</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Store Locator</li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-on-tertiary mb-md">Company</h5>
+<ul class="flex flex-col gap-base text-body-md opacity-70">
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Sustainability</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Privacy</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Terms</li>
+<li class="hover:text-secondary-fixed cursor-pointer transition-colors">Press</li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-on-tertiary mb-md">Social</h5>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">camera</span>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-xl pt-lg border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="text-on-tertiary/50 text-label-caps uppercase tracking-widest">© 2024 VELOCITY FOOTWEAR. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-lg text-on-tertiary/50 text-label-caps uppercase tracking-widest">
+<span>Privacy Policy</span>
+<span>Terms of Service</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and simple effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.querySelector('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2');
+                    navbar.classList.remove('py-sm');
+                } else {
+                    navbar.classList.add('py-sm');
+                    navbar.classList.remove('py-2');
+                }
+            });
+
+            // Smooth reveal on scroll for sections
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

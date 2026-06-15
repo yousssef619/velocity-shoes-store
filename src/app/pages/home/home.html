@@ -1,0 +1,304 @@
+<!-- Hero Section -->
+<section class="relative min-h-[95vh] flex items-center justify-center overflow-hidden hero-gradient-cozy pt-xl pb-lg">
+  <div class="absolute inset-0 opacity-40 pointer-events-none">
+    <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-100/30 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-stone-200/40 rounded-full blur-[140px]"></div>
+  </div>
+  <div
+    class="max-w-container-max mx-auto px-margin-mobile md:px-lg grid md:grid-cols-2 items-center gap-xl lg:gap-2xl relative z-10 py-xl">
+    <div class="text-center md:text-left order-2 md:order-1">
+      <span
+        class="inline-block px-sm py-xs cozy-badge-best text-[12px] font-label-caps text-label-caps rounded-full mb-md tracking-widest font-bold">DAILY
+        LUXURY & COMFORT</span>
+      <h1
+        class="font-display text-[48px] md:text-[76px] lg:text-[92px] leading-[1.02] text-stone-900 font-black tracking-tighter mb-lg normal-case">
+        Crafted for <br class="hidden md:inline">
+        <span class="cozy-text-gradient font-serif italic font-normal">effortless</span> comfort.
+      </h1>
+      <p class="font-body-lg text-lg md:text-xl text-stone-600  mb-xl leading-relaxed">Experience the next generation of
+        performance footwear. Engineered with kinetic-energy return soles and ultra-lightweight breathable mesh for
+        all-day ease.</p>
+      <div class="flex flex-col sm:flex-row gap-sm justify-center md:justify-start">
+        <button [routerLink]="['/products']"
+          class="px-xl py-4 btn-cozy-primary font-button text-base rounded-full shadow-soft-warm font-bold">Shop
+          Now</button>
+        <a href="#tech"
+          class="px-xl py-4 btn-cozy-secondary font-button text-base rounded-full text-center flex items-center justify-center font-bold">Explore
+          Tech</a>
+      </div>
+    </div>
+    <div class="order-1 md:order-2 flex justify-center w-full">
+      <div
+        class="relative w-full max-w-2xl lg:max-w-3xl p-md scale-105 md:scale-110 lg:scale-120 transition-all duration-700">
+        <img alt="Velocity High Performance Sneaker"
+          class="w-full drop-shadow-[0_25px_60px_rgba(120,105,90,0.18)] animate-float"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9UjiLcrAXkD9zLq8WnTJ8ODIVr9WMnuyXEvbhdgpuogUhZkwOMYKu5I_QSY6Mr9FhEPhVOtE0CCLUr8RRcgS-IwnPC7tlIH087YMugRxB2Fhs2_UmW7avuIub9xyM54kLoEXEwYtjb-oC_-h8gaVIwmxCamvB0eWKAWTFefClsKT4wYBpDmy6NbbUWPVcu1zLC07OIZwhgkUGhjDB8ZiF--okYqVbCY3PGG-Ql-9UDGVyGUurTxi1UbGzihuXuN3WeVTxycg2h8k" />
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-10 bg-stone-900/5 blur-xl rounded-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Brand Logos Section -->
+<section class="py-md bg-[#fcfbfa]/60 border-y border-stone-100/80 overflow-hidden">
+  <div
+    class="max-w-container-max mx-auto px-margin-mobile flex justify-center gap-12 md:gap-24 opacity-50 flex-wrap text-stone-400 font-serif text-[13px] tracking-[0.25em]">
+    <span>NIKE RUN</span>
+    <span>KINETIC LAB</span>
+    <span>AERO SPORT</span>
+    <span>ELITE STUDIO</span>
+  </div>
+</section>
+
+<!-- Visual Categories -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg bg-transparent">
+  <h2 class="font-display text-[28px] md:text-[38px] leading-tight mb-xl text-center text-stone-900 font-bold">Shop by
+    Category</h2>
+  <div class="grid md:grid-cols-3 gap-gutter">
+    <!-- Category 1 -->
+    <div [routerLink]="['/products']" [queryParams]="{category: 'Running'}"
+      class="group relative h-[480px] overflow-hidden rounded-3xl shadow-soft-warm cursor-pointer">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcxIG1l0IRGJrIP0mEyYmHHRoLV3zvmUKJITjVZNp94hPIFOdZJeK4FCqukYIondIwHXZkPvBghbcfKLdBkm4loz_EEnEp-_4s-hN0A2TPTbVsy8-1a_4C3qePYnohZf22fZcjWVPKQewcsYQ0XLsIDwD3UEIuszUi2t37U-e6qeOym8dFcr5M7SS8VpmEIUiXILJAn0LAwl38bvNnhQVWF6yr_V8r89trJulI--gvp8sjgJ2uvtS_e1XhjOZuGTStEnVKugM8R_Y" />
+      <div class="absolute inset-0 category-overlay"></div>
+      <div
+        class="absolute bottom-md left-md right-md p-md bg-stone-900/30 backdrop-blur-md rounded-2xl border border-white/10 text-white flex items-center justify-between transition-all duration-300 group-hover:bg-stone-900/40">
+        <div>
+          <h3 class="font-display text-lg font-bold">Running</h3>
+          <p class="font-body-md text-xs text-stone-200">Built for the long haul.</p>
+        </div>
+        <div
+          class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-colors group-hover:bg-white/40">
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+    <!-- Category 2 -->
+    <div [routerLink]="['/products']" [queryParams]="{category: 'Casual'}"
+      class="group relative h-[480px] overflow-hidden rounded-3xl shadow-soft-warm cursor-pointer">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqA9-jBn9F252-rjxvgI1qjxIluR8X6H77tLK0zuVWD5MUMvwfKnAlZdoGATsMSmLkNkPhov2irC7GOSDsACoihvPO_KJdaepfgfDUbv9OUqNKX0orTQEqiPMK5ZXUHtpcXsixceb7kScC-7X7AgVkPOoBA7ul-AKZ_m0qsv6gl6njh1ht-ZSjIlUPqTMPzf8vMCHIhuOe51kW3NrbugEnnCnSPP7Hp9f1K3SN_WZuwPo4opSJfsgOfB2UlsnSi0bpypqvGkfdqv4" />
+      <div class="absolute inset-0 category-overlay"></div>
+      <div
+        class="absolute bottom-md left-md right-md p-md bg-stone-900/30 backdrop-blur-md rounded-2xl border border-white/10 text-white flex items-center justify-between transition-all duration-300 group-hover:bg-stone-900/40">
+        <div>
+          <h3 class="font-display text-lg font-bold">Casual</h3>
+          <p class="font-body-md text-xs text-stone-200">Effortless style daily.</p>
+        </div>
+        <div
+          class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-colors group-hover:bg-white/40">
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+    <!-- Category 3 -->
+    <div [routerLink]="['/products']" [queryParams]="{category: 'Sneakers'}"
+      class="group relative h-[480px] overflow-hidden rounded-3xl shadow-soft-warm cursor-pointer">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSIWHTa4i-stna6YCOjrM6amz7H7mk-tUqJfItdgaQYn9ODUXh__7xfunvdcSWUX9PV_5C8Fwi8dxTTT-ZbD4sF8wBgUHBfDV9LV9t_x0lMzWGsd_XxOscTn0IjfkOqsHXJCH3rMr_dyOJ8-kQHIG1Km4NIVQKnuXc3HI52vy8P4grvSXvK8g7t_8n4PwdftfUqhPDkyvPSrpQcG0vTppRTRvv643mK8GO-pAhmyoYpNIFH21V4VSSN1Rx51Dg3hT36vbr-6twNeA" />
+      <div class="absolute inset-0 category-overlay"></div>
+      <div
+        class="absolute bottom-md left-md right-md p-md bg-stone-900/30 backdrop-blur-md rounded-2xl border border-white/10 text-white flex items-center justify-between transition-all duration-300 group-hover:bg-stone-900/40">
+        <div>
+          <h3 class="font-display text-lg font-bold">Sneakers</h3>
+          <p class="font-body-md text-xs text-stone-200">Limited collectors pieces.</p>
+        </div>
+        <div
+          class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-colors group-hover:bg-white/40">
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-xl bg-[#faf7f2]/50">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+    <div class="flex justify-between items-end mb-xl">
+      <div>
+        <span class="text-amber-800 font-label-caps text-[11px] tracking-widest uppercase font-bold">Curated
+          Collection</span>
+        <h2 class="font-display text-[26px] md:text-[34px] text-stone-900 font-bold leading-tight">Our Best Sellers</h2>
+      </div>
+      <div class="flex gap-xs">
+        <button [routerLink]="['/products']"
+          class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-all text-stone-600">
+          <span class="material-symbols-outlined text-md">chevron_left</span>
+        </button>
+        <button [routerLink]="['/products']"
+          class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-all text-stone-600">
+          <span class="material-symbols-outlined text-md">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- Dynamic list of best sellers -->
+      @for (product of bestSellers().slice(0, 4); track product.id) {
+      <div class="group cursor-pointer bg-white p-sm rounded-3xl shadow-soft-warm shadow-soft-warm-hover"
+        [routerLink]="['/product', product.id]">
+        <div class="relative aspect-square rounded-2xl bg-[#faf8f5] mb-md overflow-hidden">
+          @if (product.isNew) {
+          <span
+            class="absolute top-sm left-sm cozy-badge-new px-sm py-1 font-label-caps text-[10px] rounded-full z-10 tracking-wider font-semibold">NEW
+            ARRIVAL</span>
+          } @else if (product.isBestSeller) {
+          <span
+            class="absolute top-sm left-sm cozy-badge-best px-sm py-1 font-label-caps text-[10px] rounded-full z-10 tracking-wider font-semibold">BEST
+            SELLER</span>
+          }
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            [src]="product.image" [alt]="product.name" />
+
+          <div
+            class="absolute inset-0 bg-stone-900/10 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-xs">
+            <button (click)="addToCart(product, $event)"
+              class="w-10 h-10 bg-white/90 hover:bg-stone-900 hover:text-white rounded-full text-stone-800 transition-colors flex items-center justify-center shadow-md">
+              <span class="material-symbols-outlined text-md">add_shopping_cart</span>
+            </button>
+            <button
+              class="w-10 h-10 bg-white/90 hover:bg-stone-900 hover:text-white rounded-full text-stone-800 transition-colors flex items-center justify-center shadow-md">
+              <span class="material-symbols-outlined text-md">favorite</span>
+            </button>
+          </div>
+        </div>
+        <div class="px-xs pb-xs">
+          <h4
+            class="font-display text-base text-stone-900 font-semibold group-hover:text-stone-700 transition-colors mb-base">
+            {{ product.name }}</h4>
+          <p class="font-label-caps text-[10px] tracking-wider text-stone-400 font-semibold uppercase mb-xs">{{
+            product.category }} / PERFORMANCE</p>
+          <span class="text-amber-800 font-display text-base font-bold">${{ product.price | number:'1.2-2' }}</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Promotional Banner with Glassmorphism -->
+<section id="tech" class="relative py-xl overflow-hidden min-h-[500px] flex items-center">
+  <img class="absolute inset-0 w-full h-full object-cover"
+    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcmvSJ3L4kssxZpWDUzymLKJ2IsuXEVFkg6ViOKyaRbrZRPkbvjDaCEjU9VeE0X3YgvvnaSQ904Vv7tOWutsr9vf3n6BFx9jH0wwomrTBhYOhtzF7rjwyz5xHzOpZKOonmdvel5HteJz4PcAlJWxTRncB_3CoHMMe98qArgmVmjQ3RwxfohROyseYPb21ZBEcQs01NgQsoItRBGYMx2D4KX6IOFwO3pIvX_LgMo4KtDeoXe899odAOZy2O70UrPBg_zetZ0lAMaK8"
+    alt="Velocity Arena" />
+  <div class="absolute inset-0 bg-stone-900/10"></div>
+  <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-lg w-full">
+    <div class="cozy-blur max-w-2xl p-xl rounded-3xl shadow-soft-warm">
+      <h2 class="font-display text-3xl md:text-4xl text-stone-900 mb-md font-extrabold leading-tight">Velocity Members
+        Get 20% Off</h2>
+      <p class="font-body-lg text-body-lg text-stone-600 mb-lg leading-relaxed">Join the inner circle. Exclusive access
+        to limited releases, early sales, and athlete-curated collections.</p>
+      <div class="flex flex-col sm:flex-row gap-sm">
+        <button [routerLink]="['/products']"
+          class="px-xl py-md btn-cozy-primary font-button text-button rounded-full shadow-soft-warm">Join Now</button>
+        <button [routerLink]="['/contact']"
+          class="px-xl py-md btn-cozy-secondary font-button text-button rounded-full text-center">Learn More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals Bento Grid -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg">
+  <h2 class="font-display text-[26px] md:text-[34px] mb-xl text-stone-900 font-bold">Latest Drops</h2>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto md:h-[720px]">
+    <!-- Large Focus -->
+    <div [routerLink]="['/product', 'kinetic-elite-v2']"
+      class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-3xl shadow-soft-warm cursor-pointer bg-stone-50">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSmRBwbLJrpTAaxG2if4AnZGNva5XeufATR4P6-Ii5sXz5Isc7s0fMfFnBP1zWIERA6YH1XYCAy1nBoFE0-eghJdqcJHQ-dxNMtO7nJcu0C-h6C8-Er5Tt_eDjqrwMUefznUuSWXEZ0nVPbkjcA8kcss79cdTj10xRI3wpOnTc0ok3LSHtkJObjkQ9Ta0z9ou5OryM96Y8DIbSJW8SGz5qSFPowb0jI0IuILDk_MZnN1BuyHtukdowd7FQlt66oZqg05yQ8btbQhg"
+        alt="Ignite Series" />
+      <div
+        class="absolute bottom-lg left-lg right-lg md:right-auto p-lg bento-card-overlay rounded-3xl  shadow-soft-warm">
+        <h3 class="font-display text-2xl md:text-3xl mb-sm font-extrabold text-stone-900 tracking-tight">Ignite Series
+        </h3>
+        <p class="font-body text-sm md:text-base mb-md text-stone-600 leading-relaxed">Propelling you forward with every
+          stride.</p>
+        <button
+          class="text-amber-800 hover:text-amber-900 transition-colors font-button text-sm flex items-center gap-xs font-bold">View
+          Collection <span class="material-symbols-outlined text-md">east</span></button>
+      </div>
+    </div>
+
+    <!-- Smaller pieces -->
+    <div [routerLink]="['/products']"
+      class="md:col-span-2 group relative overflow-hidden rounded-3xl h-[280px] md:h-auto cursor-pointer shadow-soft-warm">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuACdYbTagTeAsA-_i0FqSxQI9hRZ5XsJvL9Z7dZ78i2L9Nn80usZMudVkuMo1c0cgiB9UvTeerc9utjlbi0tqmK5d9IWpDMx3cWJw_rTS0CPB2iuCBDzPeu-6_w0Mj_IVMeM11N8Er3UMJ0Js6RywuZ0jJb8114YnabvOWXqyEhyqUONhU64_VNI2SB0cK9x6jGvOxFn3zxYDbkAx4i4l9MXx6oIf__S4ZTmMgeBbN3fPCFUyptoyAf83PuUgHJUk3yTA9Unp55lwo"
+        alt="Tech Pack Accessories" />
+      <div class="absolute inset-0 bg-gradient-to-r from-stone-950/60 to-transparent flex items-center p-md">
+        <div>
+          <span
+            class="font-label-caps text-[10px] tracking-wider block mb-xs font-semibold text-stone-200">ACCESSORIES</span>
+          <h4 class="font-display text-xl font-bold text-white">Tech Pack</h4>
+        </div>
+      </div>
+    </div>
+
+    <div [routerLink]="['/products']"
+      class="group relative overflow-hidden rounded-3xl h-[280px] md:h-auto cursor-pointer shadow-soft-warm">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKrKY9gyjh6mJux-smyWHf18GjI2OFXU5wS2ymBnPuPTlQc4fjMLUhVdhXZumoZ89MC74xWTbx39gjwkurjKn3Zmj1SmRswlKmt3tHe34ynLICVHgSAKEKtZjmI080o34CevUxaJmxJGf8wlPkNMmLxZeZERs8bfRDefWIkEiWq_ND3JikE8yKLPNER7JSqyjPShdaZ1KRbR5saP22oN2fDE_jDamcuQxnd4Sg6v0ppbRZQvx9OkGhFKs_hazcWXGX5jeciPRH5wY"
+        alt="Sole Technology" />
+      <div
+        class="absolute inset-0 bg-stone-950/20 group-hover:bg-stone-950/40 transition-colors flex items-center justify-center duration-300">
+        <span
+          class="text-white font-button text-xs font-bold tracking-wider px-sm py-2 bg-stone-900/40 backdrop-blur-md rounded-full border border-white/10">VIEW
+          TECH</span>
+      </div>
+    </div>
+
+    <div [routerLink]="['/products']"
+      class="group relative overflow-hidden rounded-3xl h-[280px] md:h-auto cursor-pointer shadow-soft-warm">
+      <img
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3XK46jrRtk8afeMycbR3uQLSnSAU-yxRNmkeCnRvZNAZV4qtxtgqo6ItLAH67XuK7hkPqYXdWs78c5XgJcKGFMl9KfYRua4sbn6vV13vA2T0t2dZikwusXAcQytZq7mlP_BXXzqPqkcb5Du8f6jF8Ju9IMymWZYRKCBkocJMQfTNcUnXNcdT_oBQKKblW05eX0FVMUAuJa59oqOJ0g-arWFRK_XS975LAZTHYeKCG8MoUEB3UIqw3Vpb_BkcWMdgPDK4t-czD1X0"
+        alt="Vibrant Sneakers" />
+      <div
+        class="absolute inset-0 bg-stone-950/20 group-hover:bg-stone-950/40 transition-colors flex items-center justify-center duration-300">
+        <span
+          class="text-white font-button text-xs font-bold tracking-wider px-sm py-2 bg-stone-900/40 backdrop-blur-md rounded-full border border-white/10">VIEW
+          COLORS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-xl bg-[#faf7f2]/40 border-t border-stone-100">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2
+        class="font-display text-[32px] md:text-[48px] leading-tight mb-md text-stone-900 font-extrabold tracking-tight">
+        Never Miss<br>a Drop</h2>
+      <p class="font-body-lg text-body-lg text-stone-600 mb-lg  mx-auto leading-relaxed">Subscribe to receive
+        notifications about limited edition drops,<br class="hidden sm:inline"> exclusive collaborations, and
+        performance tips.</p>
+
+      @if (newsletterSubscribed) {
+      <div
+        class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-md rounded-2xl inline-flex items-center gap-sm shadow-sm">
+        <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+        <span class="font-semibold">Subscribed successfully! Thank you for joining us.</span>
+      </div>
+      } @else {
+      <form (submit)="subscribeNewsletter(emailInput.value, $event)"
+        class="flex flex-col sm:flex-row gap-base  mx-auto">
+        <input #emailInput required type="email"
+          class="flex-grow px-md py-md rounded-full border border-stone-200 focus:border-stone-500 focus:ring-stone-500 focus:ring-1 outline-none transition-all bg-white text-stone-800"
+          placeholder="Your email address" />
+        <button type="submit"
+          class="px-xl py-md bg-stone-900 hover:bg-stone-850 text-white rounded-full font-button transition-all font-semibold uppercase tracking-wider shadow-md">Sign
+          Up</button>
+      </form>
+      }
+    </div>
+  </div>
+</section>

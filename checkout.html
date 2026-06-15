@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | VELOCITY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 56, 221, 0.2);
+        }
+        .step-active { color: #0038dd; }
+        .step-complete { color: #000000; }
+        .step-inactive { color: #cfc4c5; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#c6c6c6",
+                      "background": "#fcf8fb",
+                      "tertiary": "#000000",
+                      "on-surface": "#1b1b1d",
+                      "outline": "#7e7576",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#474747",
+                      "secondary": "#0038dd",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e2e2e4",
+                      "secondary-container": "#2a53ff",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#e4e2e4",
+                      "surface-dim": "#dcd9dc",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#1b1b1b",
+                      "primary": "#000000",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#4c4546",
+                      "surface-container-high": "#eae7ea",
+                      "surface-tint": "#5e5e5e",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "on-secondary-container": "#e5e6ff",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#f0edef",
+                      "tertiary-container": "#1a1c1d",
+                      "primary-fixed": "#e2e2e2",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "surface": "#fcf8fb",
+                      "inverse-surface": "#303032",
+                      "surface-bright": "#fcf8fb",
+                      "on-tertiary-container": "#838486",
+                      "on-secondary-fixed": "#001159",
+                      "on-secondary-fixed-variant": "#0031c5",
+                      "outline-variant": "#cfc4c5",
+                      "secondary-fixed": "#dee1ff",
+                      "inverse-on-surface": "#f3f0f2",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "on-primary-container": "#848484",
+                      "on-error": "#ffffff",
+                      "primary-container": "#1b1b1b",
+                      "surface-container-low": "#f6f3f5",
+                      "on-background": "#1b1b1d",
+                      "surface-container-highest": "#e4e2e4",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#bac3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "16px",
+                      "container-max": "1440px",
+                      "xl": "80px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "md": "24px",
+                      "gutter": "24px",
+                      "lg": "48px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Manrope"],
+                      "label-caps": ["Inter"],
+                      "button": ["Manrope"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Manrope"],
+                      "headline-xl": ["Manrope"]
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-lg py-sm max-w-container-max mx-auto">
+<a class="font-display-lg text-headline-md font-black tracking-tighter text-primary dark:text-on-primary" href="#">VELOCITY</a>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Running</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Casual</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Sneakers</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Sports</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Limited Edition</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined hover:opacity-80 transition-opacity">search</button>
+<button class="material-symbols-outlined hover:opacity-80 transition-opacity">shopping_bag</button>
+<button class="material-symbols-outlined hover:opacity-80 transition-opacity">person</button>
+</div>
+</div>
+</header>
+<main class="pt-[100px] pb-xl px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-lg">
+<!-- Left Column: Checkout Flow -->
+<div class="flex-grow lg:w-2/3">
+<!-- Stepper -->
+<nav class="flex items-center justify-between mb-lg max-w-xl">
+<div class="flex items-center gap-xs">
+<span class="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center font-bold text-sm bg-primary text-on-primary">1</span>
+<span class="font-button text-button uppercase tracking-wider text-primary">Shipping</span>
+</div>
+<div class="h-px flex-grow bg-outline-variant mx-md"></div>
+<div class="flex items-center gap-xs">
+<span class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-sm text-outline-variant">2</span>
+<span class="font-button text-button uppercase tracking-wider text-outline-variant">Payment</span>
+</div>
+<div class="h-px flex-grow bg-outline-variant mx-md"></div>
+<div class="flex items-center gap-xs">
+<span class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-sm text-outline-variant">3</span>
+<span class="font-button text-button uppercase tracking-wider text-outline-variant">Review</span>
+</div>
+</nav>
+<!-- Section: Shipping Address -->
+<section class="space-y-lg animate-in fade-in slide-in-from-bottom-4 duration-700" id="step-shipping">
+<div class="border-b border-outline-variant pb-base mb-md">
+<h1 class="font-headline-xl text-headline-xl">Shipping Address</h1>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">First Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="Enter first name" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">Last Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="Enter last name" type="text"/>
+</div>
+<div class="md:col-span-2 space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">Street Address</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="123 Performance Way" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">City</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="City" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-xs">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">State</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="NY" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">Zip Code</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="10001" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface">Phone Number</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm focus:border-secondary transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</form>
+<!-- Payment Selection -->
+<div class="pt-lg">
+<div class="border-b border-outline-variant pb-base mb-md">
+<h2 class="font-headline-md text-headline-md">Payment Method</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xs">
+<button class="flex items-center justify-between p-md border-2 border-secondary bg-white rounded-xl transition-all group">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">credit_card</span>
+<span class="font-button text-button">Credit Card</span>
+</div>
+<div class="w-4 h-4 rounded-full border-4 border-secondary"></div>
+</button>
+<button class="flex items-center justify-between p-md border border-outline-variant hover:border-secondary transition-all rounded-xl bg-white group">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-outline">account_balance_wallet</span>
+<span class="font-button text-button">PayPal</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-outline-variant"></div>
+</button>
+<button class="flex items-center justify-between p-md border border-outline-variant hover:border-secondary transition-all rounded-xl bg-white group">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-outline">contactless</span>
+<span class="font-button text-button">Apple Pay</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-outline-variant"></div>
+</button>
+</div>
+</div>
+<div class="pt-lg flex flex-col md:flex-row gap-md items-center justify-between border-t border-outline-variant">
+<p class="text-on-surface-variant font-body-md">By clicking continue, you agree to our Terms of Sale.</p>
+<button class="w-full md:w-auto px-xl py-sm bg-primary text-on-primary rounded-full font-button text-button uppercase tracking-widest hover:scale-105 transition-transform" onclick="nextStep()">
+                            Continue to Payment
+                        </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar Order Summary -->
+<aside class="lg:w-1/3">
+<div class="sticky top-[120px] bg-white rounded-xl shadow-[0_40px_40px_-15px_rgba(0,0,0,0.04)] p-md space-y-md border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md">Order Summary</h3>
+<div class="space-y-sm">
+<!-- Item 1 -->
+<div class="flex gap-sm">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A side view of a sleek, high-performance running shoe in vibrant red and charcoal black. The shoe features a technical carbon-fiber sole and breathable mesh upper, displayed against a clean, minimalist white background with soft ambient shadows. The lighting is crisp and modern, reflecting a premium athletic footwear brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbMMcV-UMJ_ujgqSQARChiNJs1upfxNnMqxgPWg1WDktRCoUWyCNP3FG0IHMiPmhMzbnqodkZN9hx0rlTIfCFKpenwjHr2Gt_itacMHWCCxI5zWS-hCZM3ihNNYY11NmJfbDj1FstNOc_ibFwZg2xNxt99T43-SypzJibKEOQ3txTo4hEIWClMQtoGwjKB0OLg75JgcgH-vYSgdvgCnOGGHWGJV72WERH0oxAGeib0sr84lYMUd7jqcXoDEQ4R4JH0yPX-vumlXm0"/>
+</div>
+<div class="flex-grow">
+<p class="font-button text-on-surface">V-ULTRA PRO III</p>
+<p class="text-label-caps text-on-surface-variant uppercase">Phantom Black / Red</p>
+<p class="font-label-caps mt-xs">Size: 10.5</p>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-headline-md text-secondary">$210.00</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-sm">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A low-angle studio shot of a white and electric blue performance sneaker. The design is architectural and futuristic, with layered materials and a translucent gel heel cushion. It sits on a pristine surface in a high-key lit environment, emphasizing the sleek textures and technical details of the high-end footwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUeSL80d-VlGYC18GBbF32ymElzAh5rDVYi2GkHv2ZmzOZui8mpgumx1QG9ZwJifwUyUEwcYAO-jvzxpC9hQdza3n0J_k4Lf6y5-kMrPcsv8NnpTzJ0_mhMGolAD1koBgzO8thN8ltRdPo30hphD3yoxSmHQg2Tz7cMCDrTopZxdphq_U1tFHUh_7Md69aNCO53NGQdSwPncj42oowBEzftKZq3G47CmA6w2htfJ1ohUGKzQOnkDT1JZiqYCNe9prKroXxt47Li18"/>
+</div>
+<div class="flex-grow">
+<p class="font-button text-on-surface">AERO-STRIKE V1</p>
+<p class="text-label-caps text-on-surface-variant uppercase">Electric Blue / White</p>
+<p class="font-label-caps mt-xs">Size: 10.5</p>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-headline-md text-secondary">$185.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/50 pt-md space-y-xs">
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>$395.00</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Shipping</span>
+<span class="text-secondary font-bold">FREE</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Estimated Tax</span>
+<span>$32.50</span>
+</div>
+<div class="flex justify-between items-end pt-sm">
+<span class="font-headline-md text-on-surface">Total</span>
+<span class="text-display-lg-mobile font-black text-primary">$427.50</span>
+</div>
+</div>
+<div class="pt-sm">
+<div class="flex items-center gap-xs p-sm bg-secondary/5 rounded-lg border border-secondary/10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="text-xs font-bold uppercase tracking-widest text-secondary">Secure Checkout Guaranteed</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-tertiary-container w-full pt-xl pb-lg mt-xl">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="col-span-2">
+<h4 class="font-display-lg text-headline-md text-on-tertiary mb-md">VELOCITY</h4>
+<p class="text-on-tertiary/70 font-body-md max-w-xs">Engineering the future of performance footwear. Innovation in every step.</p>
+</div>
+<div class="space-y-sm">
+<h5 class="font-button text-on-tertiary uppercase tracking-wider">Support</h5>
+<ul class="space-y-xs">
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Sustainability</a></li>
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Track Order</a></li>
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Size Guide</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h5 class="font-button text-on-tertiary uppercase tracking-wider">Company</h5>
+<ul class="space-y-xs">
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Returns</a></li>
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Store Locator</a></li>
+<li><a class="font-body-md text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+<div class="col-span-2 space-y-sm">
+<h5 class="font-button text-on-tertiary uppercase tracking-wider">Join Velocity</h5>
+<p class="text-on-tertiary/70 text-sm">Subscribe for early access to limited releases.</p>
+<div class="flex gap-xs">
+<input class="bg-white/10 border border-white/20 text-white p-sm rounded-lg flex-grow focus:border-secondary outline-none" placeholder="Email Address" type="email"/>
+<button class="bg-white text-tertiary px-md py-sm rounded-lg font-button">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-xl pt-lg border-t border-white/10">
+<p class="text-on-tertiary/50 text-xs font-label-caps">© 2024 VELOCITY FOOTWEAR. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        function nextStep() {
+            // Animation for transition (simulated)
+            const mainContent = document.getElementById('step-shipping');
+            mainContent.classList.add('opacity-0', 'translate-y-4');
+            
+            setTimeout(() => {
+                alert('Shipping information saved. Proceeding to Payment review...');
+                // In a real app, this would update the DOM state or route
+                mainContent.classList.remove('opacity-0', 'translate-y-4');
+            }, 500);
+        }
+
+        // Micro-interaction for payment buttons
+        document.querySelectorAll('button.border').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active state from all
+                document.querySelectorAll('button.border-2.border-secondary').forEach(activeBtn => {
+                    activeBtn.classList.remove('border-2', 'border-secondary');
+                    activeBtn.classList.add('border', 'border-outline-variant');
+                    activeBtn.querySelector('.w-4.h-4').classList.remove('border-4', 'border-secondary');
+                    activeBtn.querySelector('.w-4.h-4').classList.add('border', 'border-outline-variant');
+                    activeBtn.querySelector('.material-symbols-outlined').classList.remove('text-secondary');
+                    activeBtn.querySelector('.material-symbols-outlined').classList.add('text-outline');
+                });
+                
+                // Add active state to clicked
+                this.classList.remove('border', 'border-outline-variant');
+                this.classList.add('border-2', 'border-secondary');
+                this.querySelector('.w-4.h-4').classList.remove('border', 'border-outline-variant');
+                this.querySelector('.w-4.h-4').classList.add('border-4', 'border-secondary');
+                this.querySelector('.material-symbols-outlined').classList.remove('text-outline');
+                this.querySelector('.material-symbols-outlined').classList.add('text-secondary');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,9 @@
+/* Local checkout styling */
+.glass-effect {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.step-active { color: #0038dd; }
+.step-complete { color: #000000; }
+.step-inactive { color: #cfc4c5; }

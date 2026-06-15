@@ -1,0 +1,266 @@
+<!-- Top Navigation Bar -->
+<header
+  class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm transition-all duration-300"
+>
+  <nav
+    class="flex justify-between items-center px-margin-mobile md:px-lg py-sm max-w-container-max mx-auto"
+  >
+    <div
+      routerLink="/"
+      (click)="closeMobileMenu()"
+      class="font-display-lg text-headline-md font-black tracking-tighter text-primary cursor-pointer"
+    >
+      VELOCITY
+    </div>
+
+    <!-- Desktop Nav Links -->
+    <ul
+      class="hidden md:flex gap-lg font-button text-button uppercase tracking-widest text-on-surface"
+    >
+      <li>
+        <a
+          [routerLink]="['/products']"
+          [queryParams]="{ category: 'Running' }"
+          routerLinkActive="text-secondary font-bold border-b-2 border-secondary pb-1"
+          [routerLinkActiveOptions]="{ exact: false, queryParams: 'ignored' }"
+          class="hover:text-secondary transition-colors cursor-pointer"
+          >Running</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['/products']"
+          [queryParams]="{ category: 'Casual' }"
+          routerLinkActive="text-secondary font-bold border-b-2 border-secondary pb-1"
+          [routerLinkActiveOptions]="{ exact: false, queryParams: 'ignored' }"
+          class="hover:text-secondary transition-colors cursor-pointer"
+          >Casual</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['/products']"
+          [queryParams]="{ category: 'Sneakers' }"
+          routerLinkActive="text-secondary font-bold border-b-2 border-secondary pb-1"
+          [routerLinkActiveOptions]="{ exact: false, queryParams: 'ignored' }"
+          class="hover:text-secondary transition-colors cursor-pointer"
+          >Sneakers</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['/products']"
+          [queryParams]="{ category: 'Sports' }"
+          routerLinkActive="text-secondary font-bold border-b-2 border-secondary pb-1"
+          [routerLinkActiveOptions]="{ exact: false, queryParams: 'ignored' }"
+          class="hover:text-secondary transition-colors cursor-pointer"
+          >Sports</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="['/contact']"
+          routerLinkActive="text-secondary font-bold border-b-2 border-secondary pb-1"
+          class="hover:text-secondary transition-colors cursor-pointer"
+          >Contact</a
+        >
+      </li>
+    </ul>
+
+    <!-- Header Actions -->
+    <div class="flex items-center gap-md text-primary">
+      <a
+        routerLink="/products"
+        class="hover:opacity-80 transition-opacity duration-300 transform hover:scale-105 flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined">search</span>
+      </a>
+      <a
+        routerLink="/cart"
+        class="relative hover:opacity-80 transition-opacity duration-300 transform hover:scale-105 flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined">shopping_bag</span>
+        @if (cartService.cartCount() > 0) {
+          <span
+            class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold"
+          >
+            {{ cartService.cartCount() }}
+          </span>
+        }
+      </a>
+      <button class="md:hidden flex items-center justify-center" (click)="toggleMobileMenu()">
+        <span class="material-symbols-outlined">{{ mobileMenuOpen ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div
+    *ngIf="mobileMenuOpen"
+    class="md:hidden bg-surface border-b border-outline-variant w-full px-margin-mobile py-md flex flex-col gap-md"
+  >
+    <a
+      [routerLink]="['/products']"
+      [queryParams]="{ category: 'Running' }"
+      (click)="closeMobileMenu()"
+      class="font-button text-button uppercase tracking-widest text-on-surface hover:text-secondary transition-colors py-2 border-b border-surface-container"
+      >Running</a
+    >
+    <a
+      [routerLink]="['/products']"
+      [queryParams]="{ category: 'Casual' }"
+      (click)="closeMobileMenu()"
+      class="font-button text-button uppercase tracking-widest text-on-surface hover:text-secondary transition-colors py-2 border-b border-surface-container"
+      >Casual</a
+    >
+    <a
+      [routerLink]="['/products']"
+      [queryParams]="{ category: 'Sneakers' }"
+      (click)="closeMobileMenu()"
+      class="font-button text-button uppercase tracking-widest text-on-surface hover:text-secondary transition-colors py-2 border-b border-surface-container"
+      >Sneakers</a
+    >
+    <a
+      [routerLink]="['/products']"
+      [queryParams]="{ category: 'Sports' }"
+      (click)="closeMobileMenu()"
+      class="font-button text-button uppercase tracking-widest text-on-surface hover:text-secondary transition-colors py-2 border-b border-surface-container"
+      >Sports</a
+    >
+    <a
+      routerLink="/contact"
+      (click)="closeMobileMenu()"
+      class="font-button text-button uppercase tracking-widest text-on-surface hover:text-secondary transition-colors py-2"
+      >Contact</a
+    >
+  </div>
+</header>
+
+<!-- Main Router Content -->
+<main class="min-h-[70vh]">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="bg-tertiary w-full pt-xl pb-lg mt-xl">
+  <div
+    class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto text-on-tertiary"
+  >
+    <div class="col-span-2 mb-lg md:mb-0">
+      <div class="font-display-lg text-headline-md text-on-tertiary mb-md">VELOCITY</div>
+      <p class="text-on-tertiary/70 text-body-md">
+        Pushing the boundaries of human performance through engineering and aesthetic innovation
+        since 2024.
+      </p>
+    </div>
+
+    <div>
+      <h5 class="font-button text-on-tertiary mb-md">Shop</h5>
+      <ul class="flex flex-col gap-base text-body-md opacity-70">
+        <li>
+          <a
+            [routerLink]="['/products']"
+            [queryParams]="{ category: 'Running' }"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Running</a
+          >
+        </li>
+        <li>
+          <a
+            [routerLink]="['/products']"
+            [queryParams]="{ category: 'Casual' }"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Casual</a
+          >
+        </li>
+        <li>
+          <a
+            [routerLink]="['/products']"
+            [queryParams]="{ category: 'Sneakers' }"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Sneakers</a
+          >
+        </li>
+        <li>
+          <a
+            [routerLink]="['/products']"
+            [queryParams]="{ category: 'Sports' }"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Sports</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-button text-on-tertiary mb-md">Support</h5>
+      <ul class="flex flex-col gap-base text-body-md opacity-70">
+        <li>
+          <a
+            routerLink="/contact"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Track Order</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/contact"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Size Guide</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/contact"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Returns</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/contact"
+            class="hover:text-secondary-fixed cursor-pointer transition-colors"
+            >Store Locator</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-button text-on-tertiary mb-md">Company</h5>
+      <ul class="flex flex-col gap-base text-body-md opacity-70">
+        <li class="hover:text-secondary-fixed cursor-pointer transition-colors">Sustainability</li>
+        <li class="hover:text-secondary-fixed cursor-pointer transition-colors">Privacy</li>
+        <li class="hover:text-secondary-fixed cursor-pointer transition-colors">Terms</li>
+        <li class="hover:text-secondary-fixed cursor-pointer transition-colors">Press</li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-button text-on-tertiary mb-md">Social</h5>
+      <div class="flex gap-sm">
+        <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed"
+          >public</span
+        >
+        <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed"
+          >language</span
+        >
+        <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed"
+          >camera</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-xl pt-lg border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-md"
+  >
+    <p class="text-on-tertiary/50 text-label-caps uppercase tracking-widest">
+      © 2024 VELOCITY FOOTWEAR. ALL RIGHTS RESERVED.
+    </p>
+    <div class="flex gap-lg text-on-tertiary/50 text-label-caps uppercase tracking-widest">
+      <span>Privacy Policy</span>
+      <span>Terms of Service</span>
+    </div>
+  </div>
+</footer>

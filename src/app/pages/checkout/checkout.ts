@@ -1,0 +1,185 @@
+import { Component, inject, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink, Router } from '@angular/router';
+import { CartService } from '../../services/cart.service';
+
+@Component({
+  selector: 'app-checkout',
+  imports: [CommonModule, RouterLink],
+  templateUrl: './checkout.html',
+  styleUrl: './checkout.css',
+})
+export class CheckoutComponent {
+  protected readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
+
+  // Checkout Stepper State
+  protected readonly activeStep = signal<'shipping' | 'payment' | 'review'>('shipping');
+
+  // Shipping Address Form State
+  protected readonly firstName = signal<string>('');
+  protected readonly lastName = signal<string>('');
+  protected readonly street = signal<string>('');
+  protected readonly city = signal<string>('');
+  protected readonly state = signal<string>('');
+  protected readonly zip = signal<string>('');
+  protected readonly phone = signal<string>('');
+  protected readonly shippingError = signal<string>('');
+
+  // Payment State
+  protected readonly selectedPayment = signal<'credit' | 'Cash'>('credit');
+  protected readonly cardNumber = signal<string>('');
+  protected readonly cardExpiry = signal<string>('');
+  protected readonly cardCvv = signal<string>('');
+  protected readonly paymentError = signal<string>('');
+
+  // Order Complete Modal
+  protected readonly orderPlaced = signal<boolean>(false);
+  protected readonly generatedOrderId = signal<string>('');
+
+  // Computed Form Validations
+  protected readonly isShippingValid = computed(() => {
+    return (
+      this.firstName().trim().length > 0 &&
+      this.lastName().trim().length > 0 &&
+      this.street().trim().length > 0 &&
+      this.city().trim().length > 0 &&
+      this.state().trim().length > 0 &&
+      this.zip().trim().length > 0 &&
+      this.phone().trim().length > 0
+    );
+  });
+
+  protected readonly isPaymentValid = computed(() => {
+    if (this.selectedPayment() !== 'credit') return true;
+    return (
+      this.cardNumber().trim().length >= 16 &&
+      this.cardExpiry().trim().length >= 5 &&
+      this.cardCvv().trim().length >= 3
+    );
+  });
+
+  // Form input setters
+  updateShippingField(field: string, event: Event) {
+    const val = (event.target as HTMLInputElement).value;
+    switch (field) {
+      case 'firstName':
+        this.firstName.set(val);
+        break;
+      case 'lastName':
+        this.lastName.set(val);
+        break;
+      case 'street':
+        this.street.set(val);
+        break;
+      case 'city':
+        this.city.set(val);
+        break;
+      case 'state':
+        this.state.set(val);
+        break;
+      case 'zip':
+        this.zip.set(val);
+        break;
+      case 'phone':
+        this.phone.set(val);
+        break;
+    }
+    this.shippingError.set('');
+  }
+
+  updatePaymentField(field: string, event: Event) {
+    const val = (event.target as HTMLInputElement).value;
+    switch (field) {
+      case 'cardNumber':
+        this.cardNumber.set(val);
+        break;
+      case 'cardExpiry':
+        this.cardExpiry.set(val);
+        break;
+      case 'cardCvv':
+        this.cardCvv.set(val);
+        break;
+    }
+    this.paymentError.set('');
+  }
+
+  selectPayment(method: 'credit' | 'Cash') {
+    this.selectedPayment.set(method);
+    this.paymentError.set('');
+  }
+
+  goToStep(step: 'shipping' | 'payment' | 'review') {
+    if (step === 'payment' && !this.isShippingValid()) {
+      this.shippingError.set('Please fill out all shipping fields correctly before proceeding.');
+      return;
+    }
+    if (step === 'review') {
+      if (!this.isShippingValid()) {
+        this.shippingError.set('Please complete the shipping information first.');
+        this.activeStep.set('shipping');
+        return;
+      }
+      if (!this.isPaymentValid()) {
+        this.paymentError.set('Please complete your credit card payment details first.');
+        this.activeStep.set('payment');
+        return;
+      }
+    }
+    this.activeStep.set(step);
+  }
+
+  submitShipping() {
+    if (this.isShippingValid()) {
+      this.goToStep('payment');
+    } else {
+      this.shippingError.set('Please fill in all shipping fields.');
+    }
+  }
+
+  submitPayment() {
+    if (this.isPaymentValid()) {
+      this.goToStep('review');
+    } else {
+      this.paymentError.set('Please enter valid payment details.');
+    }
+  }
+
+  placeOrder() {
+    if (!this.isShippingValid() || !this.isPaymentValid()) {
+      this.showToast('Please correct errors before placing your order.');
+      return;
+    }
+
+    // Generate simulated order ID
+    const randomId = 'VEL-' + Math.floor(100000 + Math.random() * 900000);
+    this.generatedOrderId.set(randomId);
+
+    // Show success dialog
+    this.orderPlaced.set(true);
+  }
+
+  completeCheckout() {
+    // Clear cart and route home
+    this.cartService.clearCart();
+    this.orderPlaced.set(false);
+    this.router.navigate(['/']);
+  }
+
+  private showToast(message: string) {
+    const toast = document.createElement('div');
+    toast.className =
+      'fixed bottom-4 right-4 z-[9999] bg-error text-white px-md py-sm rounded-xl shadow-xl flex items-center gap-sm transform translate-y-10 opacity-0 transition-all duration-300';
+    toast.innerHTML = `<span class="material-symbols-outlined">error</span> <span>${message}</span>`;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.remove('translate-y-10', 'opacity-0');
+    }, 10);
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-10', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 2500);
+  }
+}

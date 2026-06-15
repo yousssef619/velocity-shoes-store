@@ -1,0 +1,405 @@
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-sm md:mt-md pt-[100px]">
+  <!-- Breadcrumbs -->
+  <nav
+    class="flex items-center gap-xs mb-md text-on-surface-variant/60 font-label-caps text-label-caps uppercase text-xs"
+  >
+    <a routerLink="/" class="hover:text-primary transition-colors">Home</a>
+    <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+    <a routerLink="/products" class="hover:text-primary transition-colors">Footwear</a>
+    <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+    <span class="text-primary font-bold">{{ product()?.name }}</span>
+  </nav>
+
+  @if (product(); as prod) {
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+      <!-- Left Column: Gallery -->
+      <div class="lg:col-span-7 space-y-md">
+        <div
+          class="rounded-xl aspect-[4/5] bg-surface-container overflow-hidden relative group shadow-sm border border-outline-variant/20"
+        >
+          <img
+            [src]="activeImage()"
+            [alt]="prod.name"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+
+        <div class="grid grid-cols-5 gap-md">
+          @for (img of prod.images; track img) {
+            <div
+              (click)="selectImage(img)"
+              [class.border-2]="activeImage() === img"
+              [class.border-primary]="activeImage() === img"
+              [class.opacity-60]="activeImage() !== img"
+              class="rounded-lg aspect-square bg-surface-container overflow-hidden cursor-pointer hover:opacity-100 transition-all border border-outline-variant/20"
+            >
+              <img [src]="img" class="w-full h-full object-cover" />
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Product Info -->
+      <div class="lg:col-span-5 space-y-lg">
+        <header class="space-y-xs">
+          <div class="flex justify-between items-start">
+            <span
+              class="font-label-caps text-[10px] uppercase text-secondary tracking-widest bg-secondary/10 px-sm py-[2px] rounded-full font-bold"
+              >New Release</span
+            >
+            <button
+              class="material-symbols-outlined hover:text-error transition-colors flex items-center justify-center"
+            >
+              favorite
+            </button>
+          </div>
+          <h1
+            class="font-headline-xl text-headline-xl text-on-surface leading-tight font-black uppercase"
+          >
+            {{ prod.name }}
+          </h1>
+
+          <div class="flex items-center gap-sm">
+            <span class="font-headline-md text-headline-md text-secondary font-bold"
+              >${{ prod.price | number: '1.2-2' }}</span
+            >
+            <div class="flex items-center gap-base text-tertiary">
+              <span
+                class="material-symbols-outlined text-sm"
+                style="font-variation-settings: 'FILL' 1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-sm"
+                style="font-variation-settings: 'FILL' 1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-sm"
+                style="font-variation-settings: 'FILL' 1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-sm"
+                style="font-variation-settings: 'FILL' 1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-sm"
+                style="font-variation-settings: 'FILL' 1"
+                >star_half</span
+              >
+              <span class="text-on-surface-variant font-button text-xs ml-base font-semibold"
+                >({{ prod.reviewsCount }} Reviews)</span
+              >
+            </div>
+          </div>
+        </header>
+
+        <p class="text-on-surface-variant font-body-md leading-relaxed">
+          {{ prod.description }}
+        </p>
+
+        <!-- Selectors -->
+        <div class="space-y-md">
+          <!-- Color Picker -->
+          <div class="space-y-sm">
+            <div class="flex justify-between items-end text-xs font-semibold uppercase">
+              <h3 class="font-label-caps tracking-wider text-outline">Select Color</h3>
+              <span class="text-secondary font-bold">{{ selectedColorName() }}</span>
+            </div>
+            <div class="flex gap-sm">
+              @for (color of prod.colors; track color.name) {
+                <button
+                  (click)="selectColor(color.name)"
+                  [style.background-color]="color.hex"
+                  [class.ring-2]="selectedColorName() === color.name"
+                  [class.ring-secondary]="selectedColorName() === color.name"
+                  [class.ring-offset-2]="selectedColorName() === color.name"
+                  class="w-10 h-10 rounded-full border border-outline-variant shadow-sm hover:ring-2 hover:ring-outline transition-all"
+                ></button>
+              }
+            </div>
+          </div>
+
+          <!-- Size Picker -->
+          <div class="space-y-sm">
+            <div class="flex justify-between items-end text-xs font-semibold uppercase">
+              <h3 class="font-label-caps tracking-wider text-outline">Select Size (EU)</h3>
+              <button class="text-secondary hover:underline font-bold">Size Guide</button>
+            </div>
+            <div class="grid grid-cols-4 md:grid-cols-5 gap-xs">
+              @for (size of prod.sizes; track size) {
+                <button
+                  (click)="selectSize(size)"
+                  [class.bg-primary]="selectedSize() === size"
+                  [class.text-white]="selectedSize() === size"
+                  [class.shadow-lg]="selectedSize() === size"
+                  class="border border-outline-variant py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all text-xs font-bold bg-blue"
+                >
+                  {{ size }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Actions -->
+        <div class="flex flex-col gap-sm pt-sm">
+          <button
+            (click)="addToCart()"
+            class="w-full bg-secondary text-on-secondary font-button py-md rounded-xl text-lg hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-secondary/20 font-semibold uppercase tracking-wider"
+          >
+            Add to Cart
+          </button>
+          <button
+            (click)="buyNow()"
+            class="w-full bg-primary text-on-primary font-button py-md rounded-xl text-lg hover:bg-primary/90 transition-all font-semibold uppercase tracking-wider"
+          >
+            Buy Now
+          </button>
+        </div>
+
+        <!-- Specifications -->
+        <div class="pt-lg border-t border-outline-variant space-y-sm">
+          <h4 class="font-label-caps text-xs font-bold uppercase tracking-wider text-outline">
+            Technical Specs
+          </h4>
+          <ul class="list-disc pl-md space-y-1 text-xs text-on-surface-variant font-medium">
+            @for (spec of prod.specs; track spec) {
+              <li>{{ spec }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Reviews -->
+    <section class="mt-xl py-xl border-t border-outline-variant">
+      <div class="flex flex-col md:flex-row gap-xl">
+        <div class="w-full md:w-1/3 space-y-lg">
+          <h2 class="font-display-lg text-headline-md font-black uppercase">Verified Reviews</h2>
+          <div
+            class="bg-surface-container rounded-xl p-lg space-y-md shadow-sm border border-outline-variant/30"
+          >
+            <div class="text-center">
+              <p class="text-[64px] font-extrabold leading-none text-primary">{{ prod.rating }}</p>
+              <div class="flex justify-center text-secondary mb-xs">
+                <span
+                  class="material-symbols-outlined text-xl"
+                  style="font-variation-settings: 'FILL' 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-xl"
+                  style="font-variation-settings: 'FILL' 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-xl"
+                  style="font-variation-settings: 'FILL' 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-xl"
+                  style="font-variation-settings: 'FILL' 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-xl"
+                  style="font-variation-settings: 'FILL' 1"
+                  >star_half</span
+                >
+              </div>
+              <p class="text-on-surface-variant font-label-caps text-xs">
+                Based on {{ prod.reviewsCount }} Ratings
+              </p>
+            </div>
+
+            <div class="space-y-sm">
+              <div class="flex items-center gap-sm">
+                <span class="text-xs w-4 font-bold">5★</span>
+                <div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary w-[85%]"></div>
+                </div>
+                <span class="text-xs font-bold text-outline">85%</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="text-xs w-4 font-bold">4★</span>
+                <div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary w-[10%]"></div>
+                </div>
+                <span class="text-xs font-bold text-outline">10%</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="text-xs w-4 font-bold">3★</span>
+                <div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary w-[5%]"></div>
+                </div>
+                <span class="text-xs font-bold text-outline">5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Reviews List -->
+        <div class="flex-1 space-y-lg">
+          <div class="flex gap-lg border-b border-outline-variant pb-xs">
+            <button
+              class="font-button text-button uppercase text-secondary border-b-2 border-secondary pb-xs font-bold"
+            >
+              Top Reviews
+            </button>
+            <button
+              class="font-button text-button uppercase text-on-surface-variant/60 pb-xs hover:text-on-surface font-semibold"
+            >
+              Questions
+            </button>
+            <button
+              class="font-button text-button uppercase text-on-surface-variant/60 pb-xs hover:text-on-surface font-semibold"
+            >
+              Photos
+            </button>
+          </div>
+
+          <div class="space-y-lg divide-y divide-outline-variant">
+            <div class="pt-sm space-y-sm">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-sm">
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center font-bold text-xs uppercase text-primary font-black"
+                  >
+                    ML
+                  </div>
+                  <div>
+                    <p class="font-button text-sm font-semibold">Marcus L.</p>
+                    <p class="text-[10px] text-on-surface-variant/60 font-semibold">
+                      Verified Purchase • 2 weeks ago
+                    </p>
+                  </div>
+                </div>
+                <div class="flex text-secondary text-sm">
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                </div>
+              </div>
+              <p class="text-on-surface-variant italic font-medium">
+                "Absolutely game-changing for my marathon training. The spring effect is real and
+                they look stunning on the track."
+              </p>
+            </div>
+
+            <div class="pt-lg space-y-sm">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-sm">
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center font-bold text-xs uppercase text-primary font-black"
+                  >
+                    SR
+                  </div>
+                  <div>
+                    <p class="font-button text-sm font-semibold">Sarah R.</p>
+                    <p class="text-[10px] text-on-surface-variant/60 font-semibold">
+                      Verified Purchase • 1 month ago
+                    </p>
+                  </div>
+                </div>
+                <div class="flex text-secondary text-sm">
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-xs"
+                    style="font-variation-settings: 'FILL' 1"
+                    >star</span
+                  >
+                </div>
+              </div>
+              <p class="text-on-surface-variant italic font-medium">
+                "Fits like a glove. The electric blue color is even more vibrant in person. Highly
+                recommend for serious runners."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="mt-xl py-xl border-t border-outline-variant">
+      <h2 class="font-display-lg text-headline-md font-black uppercase mb-lg">Complete the Look</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+        @for (item of relatedProducts(); track item.id) {
+          <div [routerLink]="['/product', item.id]" class="group cursor-pointer">
+            <div
+              class="aspect-[1/1] rounded-xl bg-surface-container overflow-hidden mb-sm relative border border-outline-variant/10 shadow-sm transition-transform hover:scale-[1.02]"
+            >
+              <img [src]="item.image" [alt]="item.name" class="w-full h-full object-cover" />
+              <div
+                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+                <button
+                  (click)="quickAddRelated(item, $event)"
+                  class="bg-white text-black py-sm px-lg rounded-full font-button text-xs uppercase shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all font-bold"
+                >
+                  Quick Add
+                </button>
+              </div>
+            </div>
+            <p
+              class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-[2px] font-semibold"
+            >
+              {{ item.category }}
+            </p>
+            <h3 class="font-button text-sm font-semibold hover:text-secondary transition-colors">
+              {{ item.name }}
+            </h3>
+            <p class="font-headline-md text-sm font-bold text-secondary">
+              ${{ item.price | number: '1.2-2' }}
+            </p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</main>

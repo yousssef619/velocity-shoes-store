@@ -1,0 +1,310 @@
+<!-- Hero Section -->
+<header class="relative h-[614px] flex items-center justify-center overflow-hidden pt-xl">
+  <img
+    alt="Velocity Hero"
+    class="absolute inset-0 w-full h-full object-cover"
+    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPmpjaW9hySTkTTBAd4sO8XWQzxDVbK5_JgrUZyB5lhlEm5z74ho-RF48Iw9yUYpeBIxqn-IuUsFxi7rah6w1vbJB1-qIlU4jeI7HsepSoa_otq6dy7EpX7db3IehhkI5Z44SuZXD-5zvht185bABcuLRk3Jtjrec_2mS0LiQyHuBiTHNFJ6t2W_g6ebkss4pVPhUmh-hBY7lJfefTmkUFmAIIMlp8R3T8VwBGWYuJwNESyaxm-SlzhyFzDU-jBS6wcUDGv1DBLXg"
+  />
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="relative z-10 text-center px-margin-mobile">
+    <span
+      class="font-label-caps text-label-caps text-secondary-fixed mb-base block uppercase tracking-[0.2em] font-bold text-secondary"
+      >Contact Us</span
+    >
+    <h1
+      class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-md uppercase font-black tracking-tighter"
+    >
+      Get In Motion
+    </h1>
+    <p class="font-body-lg text-body-lg text-white/80 max-w-2xl mx-auto">
+      Our specialized team is ready to assist you with performance gear inquiries, order status, and
+      retail experiences.
+    </p>
+  </div>
+</header>
+
+<!-- Contact Cluster: Form & Info -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl">
+  <div class="grid lg:grid-cols-12 gap-xl">
+    <!-- Form Side -->
+    <div class="lg:col-span-7">
+      <h2
+        class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-lg"
+      >
+        Send a Message
+      </h2>
+
+      <form class="space-y-md" (submit)="$event.preventDefault(); dispatchMessage()">
+        <div class="grid md:grid-cols-2 gap-md">
+          <div class="space-y-xs">
+            <label class="font-label-caps text-label-caps text-outline uppercase"
+              >First Name *</label
+            >
+            <input
+              [value]="firstName()"
+              (input)="updateFormField('firstName', $event)"
+              class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+              placeholder="Youssef"
+              type="text"
+              required
+            />
+          </div>
+          <div class="space-y-xs">
+            <label class="font-label-caps text-label-caps text-outline uppercase"
+              >Last Name *</label
+            >
+            <input
+              [value]="lastName()"
+              (input)="updateFormField('lastName', $event)"
+              class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+              placeholder="Osama"
+              type="text"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="space-y-xs">
+          <label class="font-label-caps text-label-caps text-outline uppercase"
+            >Email Address *</label
+          >
+          <input
+            [value]="email()"
+            (input)="updateFormField('email', $event)"
+            class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+            placeholder="Youssef@example.com"
+            type="email"
+            required
+          />
+        </div>
+
+        <div class="space-y-xs">
+          <label class="font-label-caps text-label-caps text-outline uppercase">Subject</label>
+          <select
+            [value]="subject()"
+            (change)="updateFormField('subject', $event)"
+            class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none appearance-none cursor-pointer"
+          >
+            <option value="Order Status">Order Status</option>
+            <option value="Returns & Exchanges">Returns & Exchanges</option>
+            <option value="Product Inquiries">Product Inquiries</option>
+            <option value="Technical Support">Technical Support</option>
+            <option value="Partnerships">Partnerships</option>
+          </select>
+        </div>
+
+        <div class="space-y-xs">
+          <label class="font-label-caps text-label-caps text-outline uppercase">Message *</label>
+          <textarea
+            [value]="message()"
+            (input)="updateFormField('message', $event)"
+            class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none resize-none"
+            placeholder="How can we help you?"
+            rows="6"
+            required
+          ></textarea>
+        </div>
+
+        <div *ngIf="formError()" class="text-error text-sm font-semibold">
+          {{ formError() }}
+        </div>
+
+        <button
+          type="submit"
+          class="w-full md:w-auto bg-primary text-on-primary font-button text-button px-xl py-md rounded-full hover:scale-[1.02] transition-transform flex items-center justify-center gap-base shadow-lg shadow-black/10 cursor-pointer"
+        >
+          DISPATCH MESSAGE
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Info Side -->
+    <div class="lg:col-span-5 space-y-md">
+      <div
+        class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform"
+      >
+        <span
+          class="material-symbols-outlined text-secondary text-headline-xl mb-sm"
+          style="font-variation-settings: 'FILL' 1"
+          >mail</span
+        >
+        <h3 class="font-headline-md text-headline-md mb-xs font-bold text-primary">Email Us</h3>
+        <p class="text-on-surface-variant mb-md">
+          Our performance specialists respond within 24 hours.
+        </p>
+        <a
+          class="font-button text-secondary hover:underline underline-offset-4 tracking-wider font-bold"
+          href="mailto:support@velocity.com"
+          >SUPPORT@VELOCITY.COM</a
+        >
+      </div>
+
+      <div
+        class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform"
+      >
+        <span
+          class="material-symbols-outlined text-secondary text-headline-xl mb-sm"
+          style="font-variation-settings: 'FILL' 1"
+          >phone_in_talk</span
+        >
+        <h3 class="font-headline-md text-headline-md mb-xs font-bold text-primary">
+          Phone Support
+        </h3>
+        <p class="text-on-surface-variant mb-md font-semibold text-sm">
+          Mon-Fri: 8AM - 8PM EST<br />Sat-Sun: 10AM - 4PM EST
+        </p>
+        <a
+          class="font-button text-secondary hover:underline underline-offset-4 tracking-wider font-bold"
+          href="tel:1800VELOCITY"
+          >+1 800-VELOCITY</a
+        >
+      </div>
+
+      <div
+        class="glass-card p-lg rounded-xl shadow-xl shadow-black/5 hover:scale-[1.01] transition-transform"
+      >
+        <span
+          class="material-symbols-outlined text-secondary text-headline-xl mb-sm"
+          style="font-variation-settings: 'FILL' 1"
+          >storefront</span
+        >
+        <h3 class="font-headline-md text-headline-md mb-xs font-bold text-primary">
+          Flagship Store
+        </h3>
+        <p class="text-on-surface-variant mb-md font-semibold text-sm">
+          742 Performance Way, SoHo<br />New York, NY 10012
+        </p>
+        <button
+          class="font-button text-secondary hover:underline underline-offset-4 tracking-wider text-left uppercase font-bold cursor-pointer"
+        >
+          View Opening Hours
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="w-full h-[500px] relative">
+  <div
+    class="absolute inset-0 bg-surface-variant flex items-center justify-center grayscale overflow-hidden"
+  >
+    <!-- Simulated custom map background -->
+    <img
+      alt="Map"
+      class="w-full h-full object-cover opacity-30 select-none pointer-events-none"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAITgPU9G3HJMqX1GDIjqMUtq5zw9LMnFVL2OureoBLPiFtySYsCQM4_LRM77fi9kPLEOcIzNWO6LKVtULiG69Qu4KLKNs3_iyy9qCTSw2sT21FP5yMgIupNScHfPDCJZCTYhybpEBJo8t3Mxb_FjDWy5uD7KXEtR_-UYe0n4NmMvIzxqnYliuzeMcvaEfgE8vVPy15u-UcStQ6Edmb4FSdLGtvdPK4eb97cyRcl87Fx8WgmqFxUr05uYbdCAWy0Pbni8ajKg4RT5c"
+    />
+    <div class="absolute inset-0 bg-secondary/10 pointer-events-none"></div>
+
+    <!-- Custom Map Marker -->
+    <div class="relative z-10 flex flex-col items-center">
+      <div
+        class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-2xl animate-bounce"
+      >
+        <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1"
+          >location_on</span
+        >
+      </div>
+      <div
+        class="bg-white px-md py-xs rounded-full shadow-lg mt-sm font-button text-[12px] tracking-widest border border-outline-variant font-bold text-primary select-none"
+      >
+        VELOCITY NY
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Overlay Controls -->
+  <div class="absolute bottom-md right-md flex flex-col gap-xs">
+    <button
+      class="bg-white w-10 h-10 rounded-lg shadow-lg flex items-center justify-center hover:bg-surface-container transition-colors cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-primary font-bold">add</span>
+    </button>
+    <button
+      class="bg-white w-10 h-10 rounded-lg shadow-lg flex items-center justify-center hover:bg-surface-container transition-colors cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-primary font-bold">remove</span>
+    </button>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="max-w-4xl mx-auto px-margin-mobile py-xl">
+  <div class="text-center mb-xl">
+    <h2 class="font-headline-xl text-headline-xl mb-sm font-bold text-primary">Common Queries</h2>
+    <p class="text-on-surface-variant">Quick answers to frequently asked performance questions.</p>
+  </div>
+
+  <div class="space-y-sm">
+    <!-- Accordion Items -->
+    <div
+      *ngFor="let item of faqs(); let i = index"
+      class="accordion-item group border-b border-outline-variant"
+      [class.accordion-item-active]="activeFaqIndex() === i"
+    >
+      <button
+        class="w-full py-md flex justify-between items-center text-left cursor-pointer"
+        (click)="toggleFaq(i)"
+      >
+        <span
+          class="font-headline-md text-[18px] group-hover:text-secondary transition-colors font-bold text-primary"
+          >{{ item.question }}</span
+        >
+        <span
+          class="material-symbols-outlined accordion-icon transition-transform text-outline group-hover:text-secondary"
+          >expand_more</span
+        >
+      </button>
+      <div class="accordion-content">
+        <p class="pb-md text-on-surface-variant leading-relaxed text-sm">
+          {{ item.answer }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Connect -->
+<section class="bg-surface-container py-xl text-center">
+  <div class="max-w-container-max mx-auto px-margin-mobile">
+    <h2
+      class="font-label-caps text-label-caps text-outline uppercase tracking-[0.3em] mb-lg text-outline-variant font-bold"
+    >
+      Follow the Velocity Community
+    </h2>
+    <div
+      class="flex flex-wrap justify-center gap-xl opacity-60 hover:opacity-100 transition-opacity"
+    >
+      <a class="flex flex-col items-center gap-xs group cursor-pointer" href="#">
+        <span
+          class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors"
+          >public</span
+        >
+        <span class="font-button text-[12px] font-bold text-primary">INSTAGRAM</span>
+      </a>
+      <a class="flex flex-col items-center gap-xs group cursor-pointer" href="#">
+        <span
+          class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors"
+          >smart_display</span
+        >
+        <span class="font-button text-[12px] font-bold text-primary">YOUTUBE</span>
+      </a>
+      <a class="flex flex-col items-center gap-xs group cursor-pointer" href="#">
+        <span
+          class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors"
+          >brand_awareness</span
+        >
+        <span class="font-button text-[12px] font-bold text-primary">TIKTOK</span>
+      </a>
+      <a class="flex flex-col items-center gap-xs group cursor-pointer" href="#">
+        <span
+          class="material-symbols-outlined text-headline-xl group-hover:text-secondary transition-colors"
+          >podcasts</span
+        >
+        <span class="font-button text-[12px] font-bold text-primary">PODCAST</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,166 @@
+<main class="pt-[100px] pb-xl px-margin-mobile md:px-lg max-w-container-max mx-auto min-h-screen">
+  <!-- Header -->
+  <header class="mt-lg mb-lg">
+    <h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary mb-xs">Your Shopping Cart</h1>
+    <p class="font-body-md text-on-surface-variant">Review your high-performance selections before checkout.</p>
+  </header>
+
+  <!-- Empty State -->
+  <div *ngIf="cartService.cartCount() === 0" class="flex flex-col items-center justify-center py-20 text-center animate-in fade-in duration-500">
+    <span class="material-symbols-outlined text-[96px] text-outline-variant mb-md">shopping_bag</span>
+    <h2 class="font-headline-md text-headline-md text-primary mb-xs">Your cart is currently empty</h2>
+    <p class="font-body-md text-on-surface-variant mb-lg max-w-md">Looks like you haven't added any high-performance gear yet. Push your limits and discover the collection.</p>
+    <a routerLink="/products" class="bg-secondary text-on-secondary font-button text-button uppercase tracking-widest px-lg py-md rounded-xl hover:scale-105 transition-transform shadow-lg shadow-secondary/20 cursor-pointer">
+      Start Shopping
+    </a>
+  </div>
+
+  <!-- Cart Content -->
+  <div *ngIf="cartService.cartCount() > 0" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start animate-in fade-in duration-500">
+    <!-- Cart Items List -->
+    <div class="lg:col-span-8 space-y-md">
+      <!-- Shipping Progress Bar -->
+      <div class="p-md rounded-xl bg-surface-container border border-outline-variant/30">
+        <div class="flex justify-between items-center mb-xs">
+          <span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Free Shipping Status</span>
+          <span class="font-label-caps text-label-caps text-on-surface font-bold">
+            <span *ngIf="amountUntilFreeShipping() > 0">${{ amountUntilFreeShipping().toFixed(2) }} until free shipping</span>
+            <span *ngIf="amountUntilFreeShipping() <= 0">You've unlocked free shipping!</span>
+          </span>
+        </div>
+        <div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+          <div class="h-full bg-secondary-container transition-all duration-700 ease-out" [style.width.%]="freeShippingProgress()"></div>
+        </div>
+      </div>
+
+      <!-- Item Card -->
+      <div *ngFor="let item of cartService.items()" class="group relative flex flex-col md:flex-row gap-md p-md rounded-xl bg-white border border-outline-variant/10 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.04)] transition-all hover:shadow-[0_15px_50px_-15px_rgba(0,0,0,0.08)]">
+        <div class="w-full md:w-48 aspect-square rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" [src]="item.product.image" [alt]="item.product.name" />
+        </div>
+        
+        <div class="flex-grow flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-primary mb-base">{{ item.product.name }}</h3>
+                <p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-sm">
+                  {{ item.product.category }} / {{ item.selectedColor }}
+                </p>
+              </div>
+              <button (click)="removeItem(item.id)" class="material-symbols-outlined text-outline hover:text-error transition-colors p-xs cursor-pointer">
+                delete
+              </button>
+            </div>
+            
+            <div class="flex gap-md mb-md">
+              <div>
+                <p class="font-label-caps text-[10px] text-outline uppercase mb-1">Size</p>
+                <p class="font-body-md text-on-surface font-semibold">UK {{ item.selectedSize }}</p>
+              </div>
+              <div>
+                <p class="font-label-caps text-[10px] text-outline uppercase mb-1">Stock</p>
+                <p class="font-body-md text-secondary font-semibold">In Stock</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-end">
+            <div class="flex items-center border border-outline-variant/30 rounded-lg bg-surface-container-low p-base">
+              <button (click)="updateQuantity(item.id, -1, item.quantity)" class="w-8 h-8 flex items-center justify-center font-bold text-on-surface hover:bg-surface-variant transition-colors rounded-base cursor-pointer">－</button>
+              <span class="w-10 text-center font-button text-button">{{ item.quantity }}</span>
+              <button (click)="updateQuantity(item.id, 1, item.quantity)" class="w-8 h-8 flex items-center justify-center font-bold text-on-surface hover:bg-surface-variant transition-colors rounded-base cursor-pointer">＋</button>
+            </div>
+            <p class="font-headline-md text-headline-md text-primary">${{ (item.product.price * item.quantity).toFixed(2) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="lg:col-span-4 sticky top-[100px]">
+      <div class="p-lg rounded-xl glass-panel border border-white/40 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.1)]">
+        <h2 class="font-headline-md text-headline-md text-primary mb-lg">Order Summary</h2>
+        <div class="space-y-md mb-lg">
+          <div class="flex justify-between items-center">
+            <span class="font-body-md text-on-surface-variant">Subtotal</span>
+            <span class="font-body-md text-on-surface font-semibold">${{ cartService.subtotal().toFixed(2) }}</span>
+          </div>
+          
+          <div *ngIf="promoApplied()" class="flex justify-between items-center text-secondary">
+            <span class="font-body-md">Promo Discount ({{ promoDiscount() }}%)</span>
+            <span class="font-body-md font-semibold">-${{ discountAmount().toFixed(2) }}</span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span class="font-body-md text-on-surface-variant">Estimated Shipping</span>
+            <span class="font-body-md text-on-surface font-semibold">
+              <span *ngIf="cartService.shipping() > 0">${{ cartService.shipping().toFixed(2) }}</span>
+              <span *ngIf="cartService.shipping() === 0" class="text-secondary font-bold">FREE</span>
+            </span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span class="font-body-md text-on-surface-variant">Tax (8%)</span>
+            <span class="font-body-md text-on-surface font-semibold">${{ cartService.tax().toFixed(2) }}</span>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-outline-variant/20 mb-lg">
+          <p class="font-label-caps text-[10px] text-outline uppercase mb-sm">Promo Code</p>
+          <div class="flex gap-xs">
+            <input 
+              (input)="onPromoInput($event)"
+              [value]="promoCode()"
+              class="flex-grow bg-surface-container-low border border-outline-variant/30 rounded-lg px-md py-xs font-body-md focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all" 
+              placeholder="e.g. VELOCITY10" 
+              type="text"
+            />
+            <button (click)="applyPromo()" class="bg-primary text-on-primary font-button px-md py-xs rounded-lg hover:opacity-90 transition-opacity cursor-pointer">Apply</button>
+          </div>
+          <p *ngIf="promoError()" class="text-error text-xs mt-1">{{ promoError() }}</p>
+          <p *ngIf="promoApplied()" class="text-secondary text-xs mt-1">Promo code applied successfully!</p>
+        </div>
+
+        <div class="flex justify-between items-center mb-xl">
+          <span class="font-headline-md text-headline-md text-primary">Total</span>
+          <span class="font-headline-md text-headline-md text-secondary">${{ currentTotal().toFixed(2) }}</span>
+        </div>
+
+        <a routerLink="/checkout" class="block w-full bg-secondary text-on-secondary font-button text-button text-center uppercase tracking-widest py-md rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-secondary/20 cursor-pointer">
+          Proceed to Checkout
+        </a>
+
+        <div class="mt-md flex flex-col items-center gap-base">
+          <div class="flex gap-sm grayscale opacity-50">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="material-symbols-outlined">credit_card</span>
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+          </div>
+          <p class="font-label-caps text-[10px] text-outline uppercase">Secure Encrypted Checkout</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Accessories Section -->
+  <section class="mt-xl">
+    <h2 class="font-headline-xl text-headline-md md:text-headline-xl text-primary mb-lg">Complete Your Performance Kit</h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- Accessory Card -->
+      <div *ngFor="let acc of accessories()" class="group cursor-pointer" (click)="quickAddAccessory(acc)">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container mb-md relative">
+          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" [src]="acc.image" [alt]="acc.name" />
+          <div class="absolute bottom-md left-md">
+            <span class="px-md py-xs bg-white/90 backdrop-blur rounded-full font-label-caps text-[10px] text-primary uppercase shadow-sm">Bestseller</span>
+          </div>
+        </div>
+        <h4 class="font-headline-md text-body-lg text-primary mb-base group-hover:text-secondary transition-colors">{{ acc.name }}</h4>
+        <div class="flex justify-between items-center">
+          <p class="font-label-caps text-label-caps text-secondary font-bold">${{ acc.price.toFixed(2) }}</p>
+          <span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors text-sm">add_shopping_cart</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

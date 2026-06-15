@@ -1,0 +1,94 @@
+/* Local Cozy Home styling overrides */
+
+.hero-gradient-cozy {
+  background: radial-gradient(circle at 20% 30%, #fdfbf7 0%, #f5eedf 50%, #e8decb 100%);
+}
+
+.shadow-soft-warm {
+  box-shadow: 0 12px 32px -8px rgba(120, 105, 90, 0.06), 0 4px 12px -4px rgba(120, 105, 90, 0.03);
+}
+
+.shadow-soft-warm-hover {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.shadow-soft-warm-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -12px rgba(120, 105, 90, 0.12), 0 8px 20px -6px rgba(120, 105, 90, 0.05);
+}
+
+.cozy-blur {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(253, 251, 247, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.cozy-text-gradient {
+  background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cozy-badge-new {
+  background-color: #f0f7f4;
+  color: #2d6a4f;
+  border: 1px solid rgba(45, 106, 79, 0.15);
+}
+
+.cozy-badge-best {
+  background-color: #fffaf0;
+  color: #c2410c;
+  border: 1px solid rgba(194, 65, 12, 0.15);
+}
+
+.btn-cozy-primary {
+  background-color: #292524;
+  color: #fffdfa;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-cozy-primary:hover {
+  background-color: #44403c;
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px -5px rgba(41, 37, 36, 0.2);
+}
+
+.btn-cozy-secondary {
+  background-color: transparent;
+  color: #292524;
+  border: 1.5px solid #d6ccc2;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-cozy-secondary:hover {
+  background-color: rgba(41, 37, 36, 0.03);
+  border-color: #292524;
+  transform: scale(1.02);
+}
+
+/* Category overlays - warm and premium instead of solid harsh black */
+.category-overlay {
+  background: linear-gradient(to top, rgba(28, 25, 23, 0.75) 0%, rgba(28, 25, 23, 0.3) 50%, transparent 100%);
+}
+
+.bento-card-overlay {
+  background: linear-gradient(135deg, rgba(253, 251, 247, 0.9) 0%, rgba(245, 238, 223, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Soft pulse animation for interactive elements */
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(120, 105, 90, 0.05);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(120, 105, 90, 0.1);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 4s ease-in-out infinite;
+}

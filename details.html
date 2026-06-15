@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Kinetic Elite | Premium Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#c6c6c6",
+                    "background": "#fcf8fb",
+                    "tertiary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "outline": "#7e7576",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary": "#0038dd",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e4",
+                    "secondary-container": "#2a53ff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e4",
+                    "surface-dim": "#dcd9dc",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#4c4546",
+                    "surface-container-high": "#eae7ea",
+                    "surface-tint": "#5e5e5e",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "on-secondary-container": "#e5e6ff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "tertiary-container": "#1a1c1d",
+                    "primary-fixed": "#e2e2e2",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface": "#fcf8fb",
+                    "inverse-surface": "#303032",
+                    "surface-bright": "#fcf8fb",
+                    "on-tertiary-container": "#838486",
+                    "on-secondary-fixed": "#001159",
+                    "on-secondary-fixed-variant": "#0031c5",
+                    "outline-variant": "#cfc4c5",
+                    "secondary-fixed": "#dee1ff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "on-primary-container": "#848484",
+                    "on-error": "#ffffff",
+                    "primary-container": "#1b1b1b",
+                    "surface-container-low": "#f6f3f5",
+                    "on-background": "#1b1b1d",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bac3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "container-max": "1440px",
+                    "xl": "80px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "label-caps": ["Inter"],
+                    "button": ["Manrope"],
+                    "headline-xl-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+        }
+        .zoom-container {
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        .zoom-container img {
+            transition: transform 0.5s ease;
+        }
+        .zoom-container:hover img {
+            transform: scale(1.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #000;
+            border-radius: 10px;
+        }
+        body {
+            background-color: #fcf8fb;
+            color: #1b1b1d;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased pt-24">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-lg py-sm max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md font-black tracking-tighter text-primary dark:text-on-primary">VELOCITY</div>
+<div class="hidden lg:flex gap-lg items-center">
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Running</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Casual</a>
+<a class="font-button text-button uppercase tracking-widest text-secondary dark:text-secondary-fixed font-bold border-b-2 border-secondary pb-1" href="#">Sneakers</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Sports</a>
+<a class="font-button text-button uppercase tracking-widest text-on-surface dark:text-on-surface-variant hover:text-secondary transition-colors" href="#">Limited Edition</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">search</button>
+<div class="relative">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">shopping_bag</button>
+<span class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">person</button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-sm md:mt-md">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-xs mb-md text-on-surface-variant/60 font-label-caps text-label-caps uppercase">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Sneakers</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">Velocity Kinetic Elite</span>
+</nav>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Gallery -->
+<div class="lg:col-span-7 space-y-md">
+<div class="zoom-container rounded-xl aspect-[4/5] bg-surface-container overflow-hidden group">
+<img alt="Velocity Kinetic Elite Main" class="w-full h-full object-cover" data-alt="A macro close-up shot of a high-performance Velocity Kinetic Elite sneaker in electric blue and matte black. The shoe is positioned dynamically against a clean, minimalist studio background with soft architectural shadows. Professional high-key lighting highlights the technical mesh texture and sleek synthetic overlays. The atmosphere is energetic and premium, emphasizing modern athletic luxury and precision engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXqaCf2RfLKFXs92XWzZvfduXYH-P1gwzdV3AVJmSlc3xWXCS8k-APXXy7dhcUgyygq3aHysa0o14QvtzzW9UwPb49HYymkORZmcqQPoBCOyqHwS0WOf4GClJs37w4ggzMmBNWEh4gNVE5nO_NrWHRniwY32BhD16nE2XjUdSSsrUxDegAn7cYVFMkG79uUNLcOZ1Y0BICAh5CYa-LmGLi7SYtfmknb8wfZ4wiZXZ6OXTNtZ-j2SzI5ljcTlq4QRgt-0dEsWSjY5s"/>
+</div>
+<div class="grid grid-cols-4 gap-md">
+<div class="rounded-lg aspect-square bg-surface-container overflow-hidden border-2 border-primary cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A side view of the Velocity Kinetic Elite sneaker showcasing the innovative foam midsole and carbon fiber plate. The background is a soft neutral grey, creating a high-fashion look. Lighting is directional to enhance the 3D form of the footwear. This technical performance runner features a clean aesthetic with vibrant blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuEth_vhYNTNxM9uIeDJGSuEpxdaoLDqjUJoEg_QRP7mS-FPKfSgAG3XHeY4IIzVGGFvpb7uvlnmUSvBY6pOejUONoOJ6hc8MuOFarmdSqFE5vbvCX3PPyyXA_td3XP0AP5cDaXKZtjz4iMxRO8HWvQp6yNHV2VzLbOzstqWMhLPg4tdYJn8W0R7lTI0PQDh5bu2rq7XFs12WXTGBNcsjvp8LVD8MPHP0yhJymMc3Zw2vEi8KJeXJRU08TGoh8aG4zv8wZMJTiUlY"/>
+</div>
+<div class="rounded-lg aspect-square bg-surface-container overflow-hidden opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A detail shot focusing on the heel of the Velocity Kinetic Elite sneaker, showing the reinforced structural support and the embossed logo. The lighting is crisp and modern, emphasizing the premium materials used in construction. The color palette is composed of cool blues and deep blacks. The overall vibe is one of high-tech efficiency and sleek minimalist design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmuobz4vRcqvmDxRRd4famporo5iVzxdQG6qKYAdNEOMsX_XVGWjwjzMigV5qFuv255eQBu7CjoHV1GfQMgeKi3R6uVA9T5VzgogwRrO0ThZDE1oEiRyT-KB76yPb03KjMjrgCH97MB3MNiI0aT7sBZKXLAI-Y2yZ0XiP5-KYq6ICh2hWovfyCuB9DtvrHQP22v0X03FHPPPB0A3KbPJ_lFj7QFyPHmdrqTt4eftV3SnOmb50jnftZ8PndzTq2FZo_Te9b2FEi61Y"/>
+</div>
+<div class="rounded-lg aspect-square bg-surface-container overflow-hidden opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-crop" data-alt="A top-down perspective of the sneaker's lacing system and padded tongue, highlighting the breathable knit upper. Soft, diffused lighting minimizes harsh reflections, focusing on the texture of the fabric. The composition is balanced and clean, fitting a luxury athletic brand's visual identity. Deep black laces contrast beautifully against the vibrant electric blue mesh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwgzgO9vBG5ASQekdVIows0J-ELMBdoAz84ISJkbeM9cOOWu1WAqLovMXi_ReEe2BV_A87NJtT-9RJDJPVjQSMV653GtB_KMuCWQvjcJnARHEDlV-j3aw96rkjrl2ZvhX4aZh7PURtCWtjHhXPS_AiLcdMYQsPzeFVMcM6Rci0d-M7tyK0QLHSavXGeJ--VLpfHZ-7T6MqA08qqej_DvNw4lidMsxA0kjAtap2_HvXFV1UUaoztHByl5v9nLTlwAM7WndkkGXLZRs"/>
+</div>
+<div class="rounded-lg aspect-square bg-surface-container overflow-hidden opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="The outsole of the shoe, displaying the high-traction rubber pattern designed for urban running. The lighting is studio-quality, casting subtle shadows that give the grip texture depth and dimension. The styling is modern and technical, set against a pristine white background. The brand identity of Velocity is reinforced through the precision-engineered look of the tread." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVvMiUbtjh05f0RVmochlKyC3VLCpOhV43SVya4VyAUrtVBdVUsD78l8MrbTuFEt572-qiROSz650Vn_wOpIhtGUlCVh4EGsACnqwwJYmQv4fBuwe7rbv5lax-IgAzJpC7k33BmGYLFEZUVJrlT--t6HqEhHxj8gv4di8zMs-5Qs9d8QvoM_VW_z-eazwntcx_y04BKMHpUCbv8l0oBt4F33U-HGgInnOZxWUsXq4aJKcayoDLYonOUrP5B8omr_nJ8dB-IaTc2Rc"/>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Info -->
+<div class="lg:col-span-5 space-y-lg">
+<header class="space-y-xs">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest bg-secondary/10 px-xs py-[2px] rounded-full">New Arrival</span>
+<button class="material-symbols-outlined hover:text-error transition-colors">favorite</button>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">Velocity Kinetic Elite</h1>
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md text-secondary">$249.00</span>
+<div class="flex items-center gap-base text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+<span class="text-on-surface-variant font-button text-xs ml-base">(128 Reviews)</span>
+</div>
+</div>
+</header>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                    Designed for maximum energy return and precision speed. The Velocity Kinetic Elite features our proprietary Kinetic-Spring™ foam and a featherlight seamless upper for unparalleled comfort during high-intensity training.
+                </p>
+<!-- Selectors -->
+<div class="space-y-md">
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-label-caps text-label-caps uppercase">Select Color</h3>
+<span class="text-on-surface-variant text-xs">Electric Blue</span>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full bg-secondary border-4 border-white shadow-md ring-2 ring-secondary ring-offset-1"></button>
+<button class="w-10 h-10 rounded-full bg-primary border-4 border-white shadow-sm hover:ring-2 hover:ring-primary transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-error border-4 border-white shadow-sm hover:ring-2 hover:ring-error transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-outline border-4 border-white shadow-sm hover:ring-2 hover:ring-outline transition-all"></button>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-label-caps text-label-caps uppercase">Select Size (EU)</h3>
+<button class="text-secondary text-xs font-semibold hover:underline">Size Guide</button>
+</div>
+<div class="grid grid-cols-4 md:grid-cols-5 gap-xs">
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">40</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">41</button>
+<button class="bg-primary text-white py-sm rounded-lg font-button shadow-lg">42</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">43</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">44</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">45</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface opacity-30 cursor-not-allowed">46</button>
+<button class="glass-panel py-sm rounded-lg font-button text-on-surface hover:bg-primary hover:text-white transition-all">47</button>
+</div>
+</div>
+</div>
+<!-- CTA Actions -->
+<div class="flex flex-col gap-sm pt-sm">
+<button class="w-full bg-secondary text-on-secondary font-button py-md rounded-xl text-lg hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-secondary/20">Add to Cart</button>
+<button class="w-full bg-primary text-on-primary font-button py-md rounded-xl text-lg hover:bg-primary/90 transition-all">Buy Now</button>
+</div>
+<!-- Features -->
+<div class="grid grid-cols-2 gap-md pt-lg border-t border-outline-variant">
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+<div>
+<p class="font-button text-xs font-bold uppercase">Free Shipping</p>
+<p class="text-[12px] text-on-surface-variant">On orders over $150</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<div>
+<p class="font-button text-xs font-bold uppercase">2 Year Warranty</p>
+<p class="text-[12px] text-on-surface-variant">Limited elite support</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews & Tabs Section -->
+<section class="mt-xl py-xl border-t border-outline-variant">
+<div class="flex flex-col md:flex-row gap-xl">
+<div class="w-full md:w-1/3 space-y-lg">
+<h2 class="font-headline-xl text-headline-md">Verified Reviews</h2>
+<div class="bg-surface-container rounded-xl p-lg space-y-md">
+<div class="text-center">
+<p class="text-[64px] font-extrabold leading-none">4.8</p>
+<div class="flex justify-center text-secondary mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant font-label-caps">Based on 128 Ratings</p>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm">
+<span class="text-xs w-4">5</span>
+<div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-xs w-4">4</span>
+<div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[10%]"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-xs w-4">3</span>
+<div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[3%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-lg">
+<div class="flex gap-lg border-b border-outline-variant pb-xs">
+<button class="font-button text-button uppercase text-secondary border-b-2 border-secondary pb-xs">Top Reviews</button>
+<button class="font-button text-button uppercase text-on-surface-variant/60 pb-xs hover:text-on-surface">Questions</button>
+<button class="font-button text-button uppercase text-on-surface-variant/60 pb-xs hover:text-on-surface">Photos</button>
+</div>
+<div class="space-y-lg divide-y divide-outline-variant">
+<div class="pt-sm space-y-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center font-bold text-xs uppercase">ML</div>
+<div>
+<p class="font-button text-sm">Marcus L.</p>
+<p class="text-[10px] text-on-surface-variant/60">Verified Purchase • 2 weeks ago</p>
+</div>
+</div>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant italic">"Absolutely game-changing for my marathon training. The spring effect is real and they look stunning on the track."</p>
+</div>
+<div class="pt-lg space-y-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center font-bold text-xs uppercase">SR</div>
+<div>
+<p class="font-button text-sm">Sarah R.</p>
+<p class="text-[10px] text-on-surface-variant/60">Verified Purchase • 1 month ago</p>
+</div>
+</div>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant italic">"Fits like a glove. The electric blue color is even more vibrant in person. Highly recommend for serious runners."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Products -->
+<section class="mt-xl py-xl">
+<h2 class="font-headline-xl text-headline-md mb-lg">Complete the Look</h2>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[1/1] rounded-xl bg-surface-container overflow-hidden mb-sm relative">
+<img alt="Velocity Wind Jacket" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A technical windbreaker jacket designed for elite performance runners, displayed in a minimalist studio setting. The jacket features sleek black textures with subtle blue reflective strips. Lighting is high-key and bright, emphasizing the high-performance fabrics. The overall aesthetic is one of modern minimalist luxury and athletic sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBugpVlkrO01PNXpwkmrDP9ele-u3K5GJHHxKwZJw7rzNzQB5pYT7teVTCnQw2ZUIYIpX9xV68XJDKpKzpTf3e_nUheD1BHWciNwgY3IK_4HOjoDPoK2kVX3zW8Ow9VySH0RCjc_ZyYtf4GVx07zvNz_-t3kcm_4POkSe9nFXmJUAIsriDennp5jQm_JEOFmdXKa5qu9M7P_FF-T_dkil7uWHO8ypwcGAAX5EPJGQNlI_1ImhtT-wexLqGlcBpWFgJq_mDNnKCXLTI"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black py-sm px-lg rounded-full font-button text-xs uppercase shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">Quick Add</button>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-[2px]">Apparel</p>
+<h3 class="font-button text-sm">Velocity Wind-Lite Jacket</h3>
+<p class="font-headline-md text-sm">$189.00</p>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[1/1] rounded-xl bg-surface-container overflow-hidden mb-sm relative">
+<img alt="Elite Performance Socks" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A pack of premium compression running socks in deep black and vibrant blue. The product is arranged artfully on a light gray surface with soft ambient shadows. The photography is clean and bright, conveying a sense of quality and technical advancement. The style aligns with a high-end sport fashion brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtgCb8NTz8t5FVwW16_dbGr_4s9oYTagGQr2-CwQ9zZIUBcGW3pUNz3RFhgzAfYtpovHify9BDkRdfAwux8Vm6RdRhbSSIk8UTY3k1t81ddtsF8zbXpuo210km4eLy1QPESZwxfliQ1W870DR5emkKUmWiK0F2d3kUXu4TpSj87aEcRgv5Q0GlujjLzodrNdjWUvDF92GF6D4qY8iJuVshrFN4nBE9-DqzOCjqLjoTDCt5tNCI2AQ8HcKt6q-4J5-XwAfF2OFHlQg"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black py-sm px-lg rounded-full font-button text-xs uppercase shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">Quick Add</button>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-[2px]">Accessories</p>
+<h3 class="font-button text-sm">Kinetic Crew Socks (3-Pack)</h3>
+<p class="font-headline-md text-sm">$45.00</p>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[1/1] rounded-xl bg-surface-container overflow-hidden mb-sm relative">
+<img alt="Hydro-Flask Bottle" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A matte black performance water bottle with a sleek, minimalist design. It is placed in a high-fashion, minimalist environment with clean lines and soft lighting. The focus is on the premium texture and ergonomic form. The atmosphere is calm and professional, fitting for a luxury fitness brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxwkr2MxL9tsp-roH_8ZVOWW-m_LTwK_kyLD0zAQXC2hlYvW44ICV7zuMXu_WP7TZJcYXSMo4QFVL2MB6_Fc4xp5kFDtSmouVKDEgMazogkqCR0gooRlSKMb4oMDDlNTrCdqKPelsgeCTjRQErjGsl6rBH7RXkPbsma8nMlHYSHrH_3DE279DpdPUMcJ5odcc4hUXKU4zVwrZTm_GfM9XhfrRSP14jJal480LiFNJyx9gdOmwbzpPk6xhYMqhnc8IU3bfUhyKp9gs"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black py-sm px-lg rounded-full font-button text-xs uppercase shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">Quick Add</button>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-[2px]">Equipment</p>
+<h3 class="font-button text-sm">Velocity Hydro-Flask 750ml</h3>
+<p class="font-headline-md text-sm">$65.00</p>
+</div>
+<!-- Related Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[1/1] rounded-xl bg-surface-container overflow-hidden mb-sm relative">
+<img alt="Apex Running Shorts" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A pair of premium black athletic shorts with a subtle geometric pattern. The item is professionally styled in a light-mode studio setting. The lighting creates soft transitions and highlights the technical fabric quality. The look is modern, efficient, and high-performance, reflecting an elite athletic lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkarZGphmGfrUstUP0jMRUwSIUuHqyMZs6ApLsLTSFuL-yuE5CUBw26G-4A0gf9BQrf_o0oAMjEm07Lg9muUIc-YrzqPphl44cCrJOjqTv_Ghy9lLa8-6ktWa2u9Yyt40zkBlMaeQ9S-6ErgnambHQYHhUcsOmSvJsQRsXYswNATotQ9RGu5DsiRK-ZtMZUytGCuKlcdUbNujTVZ9yzDwqmhveQ-5SPGQ3tlkWoibCq3IwD9bUUwT9Dzl2IQXSnaY5zsLqsTN3XHI"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black py-sm px-lg rounded-full font-button text-xs uppercase shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">Quick Add</button>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-[2px]">Apparel</p>
+<h3 class="font-button text-sm">Apex Performance 5" Shorts</h3>
+<p class="font-headline-md text-sm">$79.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-xl pb-lg bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container mt-xl">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="col-span-2 lg:col-span-2 space-y-md">
+<div class="font-display-lg text-headline-md text-on-tertiary">VELOCITY</div>
+<p class="text-on-tertiary/60 font-body-md max-w-xs">Engineering the future of performance footwear through minimalist design and maximum technology.</p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-button text-button uppercase text-on-tertiary">Support</h4>
+<nav class="flex flex-col gap-xs">
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Sustainability</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Track Order</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Size Guide</a>
+</nav>
+</div>
+<div class="space-y-sm">
+<h4 class="font-button text-button uppercase text-on-tertiary">Company</h4>
+<nav class="flex flex-col gap-xs">
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Returns</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Store Locator</a>
+<a class="text-on-tertiary/70 hover:text-on-tertiary transition-colors" href="#">Privacy</a>
+</nav>
+</div>
+<div class="col-span-2 space-y-md">
+<h4 class="font-button text-button uppercase text-on-tertiary">Join the movement</h4>
+<div class="flex gap-base">
+<input class="flex-1 bg-white/10 border-white/20 rounded-lg px-sm py-xs text-white placeholder:text-white/40 focus:ring-secondary focus:border-secondary" placeholder="Email Address" type="email"/>
+<button class="bg-secondary px-md rounded-lg font-button uppercase text-xs">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg mt-xl pt-lg border-t border-white/10 text-center md:text-left">
+<p class="text-on-tertiary/40 font-body-md text-xs">© 2024 VELOCITY FOOTWEAR. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions and simple gallery switching logic
+        document.querySelectorAll('.aspect-square').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove border from all thumbs
+                document.querySelectorAll('.aspect-square').forEach(t => t.classList.remove('border-2', 'border-primary'));
+                document.querySelectorAll('.aspect-square').forEach(t => t.classList.add('opacity-60'));
+                
+                // Add border to active
+                this.classList.add('border-2', 'border-primary');
+                this.classList.remove('opacity-60');
+                
+                // Switch main image
+                const mainImg = document.querySelector('.zoom-container img');
+                const newSrc = this.querySelector('img').src;
+                mainImg.src = newSrc;
+            });
+        });
+
+        // Hover effect for TopNavBar on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'shadow-md');
+                nav.classList.remove('py-sm');
+            } else {
+                nav.classList.remove('py-2', 'shadow-md');
+                nav.classList.add('py-sm');
+            }
+        });
+    </script>
+</body></html>
